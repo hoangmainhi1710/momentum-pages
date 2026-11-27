@@ -4,7 +4,7 @@
 <section id="login"><h2>Private research dashboard</h2><p>Nhập mật khẩu để giải mã báo cáo trên thiết bị của bạn.</p><form id="unlock"><label for="password">Mật khẩu</label><input id="password" type="password" required autocomplete="current-password"><button id="submit" class="primary" type="submit">Mở báo cáo</button></form><p id="status" role="status"></p><small>AES-256-GCM · PBKDF2-SHA256 · không lưu mật khẩu trong trình duyệt. Chỉ mở từ địa chỉ HTTPS tin cậy.</small></section>
 <iframe id="report" title="Decrypted report" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" hidden></iframe><script>
 'use strict';
-const dates=["20261128", "20261127", "20261126"];
+const dates=["20261129", "20261128", "20261127", "20261126"];
 const $=id=>document.getElementById(id);let password=null, bundle=null, generation=0;
 for(const d of dates){const o=document.createElement('option');o.value=d;o.textContent=d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6);$('day').append(o);}
 const b64=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
