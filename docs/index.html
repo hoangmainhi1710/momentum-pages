@@ -1,0 +1,26 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Corner Momentum · Private reports</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:#172635;font:15px/1.5 system-ui,sans-serif}header{background:#fff;border-bottom:1px solid #dce4eb;padding:12px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:20px;margin:0}button,input,select{font:inherit;border:1px solid #bac8d4;border-radius:7px;padding:10px;background:white;color:#172635}button{cursor:pointer}button.primary{background:#215b80;color:white;border:0}button:disabled{opacity:.5;cursor:wait}#login{max-width:440px;margin:8vh auto;padding:24px;background:#fff;border:1px solid #dce4eb;border-radius:14px}#login h2{margin:0 0 8px}#password{width:100%;margin:12px 0}#status{color:#8e382c;overflow-wrap:anywhere}#toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#report{width:100%;border:0;display:block;height:calc(100dvh - 100px)}small{color:#607082}[hidden]{display:none!important}@media(max-width:600px){#login{margin:24px 12px}header{padding:10px}#report{height:calc(100dvh - 150px)}}
+</style></head><body><header><h1>Corner Momentum</h1><div id="toolbar" hidden><label>Ngày <select id="day"></select></label><label>Report <select id="kind"><option value="">Dashboard</option><option value="_legacy">Legacy</option><option value="_baseline_168">Baseline 1.6.8</option><option value="_classic">Classic + L15</option></select></label><button id="lock">Khóa</button></div></header>
+<section id="login"><h2>Private research dashboard</h2><p>Nhập mật khẩu để giải mã báo cáo trên thiết bị của bạn.</p><form id="unlock"><label for="password">Mật khẩu</label><input id="password" type="password" required autocomplete="current-password"><button id="submit" class="primary" type="submit">Mở báo cáo</button></form><p id="status" role="status"></p><small>AES-256-GCM · PBKDF2-SHA256 · không lưu mật khẩu trong trình duyệt. Chỉ mở từ địa chỉ HTTPS tin cậy.</small></section>
+<iframe id="report" title="Decrypted report" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" hidden></iframe><script>
+'use strict';
+const dates=["20261127"];
+const $=id=>document.getElementById(id);let password=null, bundle=null, generation=0;
+for(const d of dates){const o=document.createElement('option');o.value=d;o.textContent=d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6);$('day').append(o);}
+const b64=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
+async function decrypt(day,pass){
+ if(!globalThis.crypto?.subtle)throw new Error('Cần HTTPS và trình duyệt hỗ trợ Web Crypto.');
+ const r=await fetch('reports/'+day+'.json',{cache:'no-store',credentials:'omit'});if(!r.ok)throw new Error('Không tải được report ('+r.status+').');
+ const p=await r.json();if(p.v!==1||p.date!==day||p.iterations!==600000)throw new Error('Định dạng report không hợp lệ.');
+ const enc=new TextEncoder();const material=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b64(p.salt),iterations:p.iterations},material,{name:'AES-GCM',length:256},false,['decrypt']);
+ const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(p.nonce),additionalData:enc.encode('CornerMomentum:v1:'+day),tagLength:128},key,b64(p.data));
+ const obj=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(clear));
+ if(!['','_legacy','_baseline_168','_classic'].every(k=>typeof obj[k]==='string'))throw new Error('Report không đầy đủ.');return obj;
+}
+function show(){if(bundle){$('report').srcdoc=bundle[$('kind').value];$('report').hidden=false;}}
+function lock(message=''){generation++;password=null;bundle=null;$('report').removeAttribute('srcdoc');$('report').hidden=true;$('toolbar').hidden=true;$('login').hidden=false;$('password').value='';$('status').textContent=message;$('submit').disabled=false;}
+$('unlock').addEventListener('submit',async e=>{e.preventDefault();const p=$('password').value;const g=++generation;$('submit').disabled=true;$('status').textContent='Đang giải mã...';try{const b=await decrypt($('day').value,p);if(g!==generation)return;bundle=b;password=p;$('password').value='';$('login').hidden=true;$('toolbar').hidden=false;$('status').textContent='';show();}catch(e){if(g===generation)lock(e.name==='OperationError'?'Sai mật khẩu hoặc dữ liệu bị thay đổi.':e.message);}finally{if(g===generation)$('submit').disabled=false;}});
+$('day').addEventListener('change',async()=>{if(!password)return;const g=++generation;const p=password;bundle=null;$('report').removeAttribute('srcdoc');$('report').hidden=true;try{const b=await decrypt($('day').value,p);if(g!==generation)return;bundle=b;show();}catch(e){if(g===generation)lock('Không mở được ngày này: '+(e.name==='OperationError'?'sai mật khẩu hoặc dữ liệu lỗi':e.message));}});
+$('kind').addEventListener('change',show);$('lock').addEventListener('click',()=>lock());if(!dates.length){$('submit').disabled=true;$('status').textContent='Chưa có báo cáo.';}
+</script></body></html>
