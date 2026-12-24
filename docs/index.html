@@ -4,11 +4,79 @@
 #compare{max-width:1600px;margin:12px auto;padding:12px}.cmp-filter{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.cmp-filter label{display:flex;flex-direction:column;font-size:12px;gap:3px}.cmp-filter input,.cmp-filter select{padding:7px;max-width:170px}.cmp-filter input[type=search]{max-width:250px}#cmp-results{overflow:auto}#cmp-results table{border-collapse:collapse;width:100%;font-size:13px;background:white}#cmp-results th,#cmp-results td{padding:7px;border-bottom:1px solid #dce4eb;text-align:left}#cmp-results th{position:sticky;top:0;background:#e8eef4}#cmp-results button{padding:5px 8px}#cmp-pins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:10px;margin:10px 0}.cmp-pin{border:1px solid #bac8d4;border-radius:8px;background:white;padding:8px;min-width:0}.cmp-pin iframe{width:100%;height:650px;border:0}.cmp-pin h3{margin:5px 0;font-size:14px}.cmp-meta{color:#607082;font-size:12px}.cmp-nav{display:flex;gap:8px;align-items:center;margin:8px 0}#compare h2{margin:0 0 5px}#cmp-msg{white-space:pre-wrap;overflow-wrap:anywhere}#cmp-progress{color:#516473;font-size:13px}#cmp-results tr:nth-child(even){background:#f8fafc}#cmp-results td:first-child{white-space:nowrap}header{position:sticky;top:0;z-index:5}
 
 #sim-panel{scroll-margin-top:100px;border:1px solid #aac2d5;border-radius:10px;background:#fff;padding:12px;margin:12px 0}#sim-panel h3{margin:0 0 6px}.sim-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.sim-tools select,.sim-tools button{padding:5px 8px}#sim-results{overflow:auto}#sim-results table{border-collapse:collapse;width:100%;font-size:13px}#sim-results td,#sim-results th{padding:7px;text-align:left;border-bottom:1px solid #dce4eb}#sim-results th{background:#e8eef4}#sim-results button,.cmp-actions button{padding:5px 8px}.cmp-actions{display:flex;gap:4px;flex-wrap:wrap}.cmp-match-link{color:#075bb9;text-decoration:underline;font-weight:600}.sim-muted{font-size:12px;color:#516473}#cmp-profile{width:min(1200px,96vw);max-height:92vh;padding:12px;border:1px solid #bac8d4;border-radius:10px}#cmp-profile::backdrop{background:#17263577}#cmp-profile iframe{width:100%;height:75vh;border:0}#cmp-profile h3{margin:0;flex:1}#cmp-profile>div:first-child{display:flex;gap:8px;align-items:center}
-</style></head><body><header><h1>Corner Momentum</h1><div id="toolbar" hidden><label>Ngày / loại <select id="day"></select></label><label>Report <select id="kind"><option value="">Dashboard</option><option value="_legacy">Legacy</option><option value="_baseline_168">Baseline 1.6.8</option><option value="_classic">Classic + L15</option></select></label><button id="lock">Khóa</button><label title="Private plaintext export; includes saved notes even when matches are hidden">Review <select id="review-mode"><option value="day">Current day · all cards</option><option value="noted">Current day · notes only</option><option value="all">All saved note dates</option></select></label><button id="review-export" type="button">Download HTML + notes</button><small id="review-status" role="status" aria-live="polite"></small><button id="compare-open" type="button">So sánh liên ngày</button><button id="compare-tab" type="button">↗ Tab mới</button><button id="daily-open" type="button" hidden>Về báo cáo</button></div></header>
+
+.h12app{--ink:#15293e;--muted:#50687d;--stroke:#d9e3eb;--sea:#006b5b;--blue:#1655b4;--warn:#944309;color:var(--ink);border:1px solid #c9d8e6;border-radius:14px;background:#fff;margin:16px 0;padding:clamp(12px,2vw,24px);font:14px/1.48 system-ui,-apple-system,Segoe UI,sans-serif;scroll-margin-top:12px;min-width:0;font-variant-numeric:tabular-nums}
+.h12app *{box-sizing:border-box}.h12app [hidden],.h12app[hidden]{display:none!important}.h12app :is(p,h2,h3,h4){margin:0}.h12app h2{font-size:clamp(18px,2vw,23px);line-height:1.28;letter-spacing:-.4px}.h12app h3{font-size:15px}.h12app :is(button,input,select){font:inherit;line-height:1.3;padding:7px 10px;border:1px solid #c1d0df;border-radius:7px;color:var(--ink);background:white;max-width:100%;margin:0}.h12app button{cursor:pointer;font-weight:600}.h12app button:hover{border-color:var(--blue);color:var(--blue);background:#f4f8ff}.h12app :focus-visible{outline:3px solid #76b2ff;outline-offset:2px}.h12app .ha-row,.h12app .ha-tools,.h12app .ha-top,.h12app .ha-modes{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.h12app .ha-top{justify-content:space-between;margin-bottom:8px}.h12app .ha-modes{padding:10px 0 8px;gap:6px}.h12app .ha-modes button{padding:9px 13px}.h12app .ha-modes button[aria-pressed=true]{color:white;background:#154982;border-color:#154982}.h12app .ha-tools{padding:10px 0 12px;align-items:end;gap:10px 14px}.h12app .ha-tools label{font-size:13px;font-weight:600;display:grid;gap:4px}.h12app .ha-tools .ha-check{display:flex;align-items:center;gap:6px;min-height:32px}.h12app input[type=checkbox]{width:16px;height:16px;accent-color:var(--blue)}.h12app .ha-mute,.h12app small{font-size:12px;color:var(--muted);font-weight:450}.h12app .ha-mute{font-size:13px}.h12app .ha-notice{margin:8px 0 12px;font-size:13px;padding:9px 12px;background:#fff6e8;border-left:3px solid #cf7e24;color:#723c0a}.h12app .ha-tip{margin:5px 0;color:var(--muted);font-size:13px}.h12app .ha-metrics{display:grid;grid-template-columns:repeat(4,1fr);margin:5px 0 10px;border:1px solid var(--stroke);border-radius:8px;overflow:hidden}.h12app .ha-metrics>div{padding:10px 14px;min-width:0;background:#f4f7fb;border-left:1px solid var(--stroke)}.h12app .ha-metrics>div:first-child{border-left:0}.h12app .ha-metrics>div:last-child{background:#e5f5f0;color:#005649}.h12app .ha-metrics b{display:block;font-size:23px;line-height:1.2}.h12app .ha-metrics span{display:block;font-size:12.5px;margin-top:3px}
+.h12app .ha-scroll{overflow:auto;max-height:73vh;margin:10px 0;border:1px solid var(--stroke);border-radius:9px;overscroll-behavior-x:contain}.h12app table{width:100%;border-spacing:0;border-collapse:separate;text-align:left;line-height:1.4;font-size:13px}.h12app table :is(td,th){border:none;border-bottom:1px solid var(--stroke);padding:10px 12px;vertical-align:top;white-space:normal;text-align:left;background:white}.h12app table th{background:#edf3f9;color:#344e68;font-size:12px;font-weight:650;position:sticky;top:0;z-index:2}.h12app .ha-ref td{background:#f0f6ff;border-bottom:2px solid #a3bfdf}.h12app .ha-main{min-width:175px;max-width:224px}.h12app .ha-event{min-width:173px}.h12app .ha-main strong,.h12app .ha-main a{font-size:14px;color:var(--blue);font-weight:700;text-decoration:none}.h12app .ha-main a:hover{text-decoration:underline}.h12app small{display:block;margin:2px 0}.h12app .ha-nums{white-space:nowrap;line-height:1.8}.h12app .ha-num{font-size:16px;letter-spacing:-.2px;font-weight:720;color:var(--ink);white-space:nowrap}.h12app .ha-op{font-weight:600}.h12app .ha-track{height:5px;max-width:190px;background:#dce7f1;border-radius:6px;overflow:hidden;margin:5px 0}.h12app .ha-track i{height:100%;display:block;background:var(--sea)}.h12app .ha-flag{font-size:12px;display:inline-block;font-weight:600;color:var(--warn);line-height:1.5}.h12app .ha-yes{color:var(--sea)}.h12app .ha-points{min-width:107px}.h12app .ha-points b{font-size:20px;display:block;font-weight:700}.h12app details{margin:7px 0 0}.h12app details>summary{cursor:pointer;font-weight:600;color:#1b5083;font-size:13px}.h12app details>p{margin-top:5px;font-size:13px}.h12app td button{font-size:12px;padding:4px 7px}.h12app .ha-result tr:last-child>td{border-bottom:0}.h12app .ha-audit table{font-variant-numeric:tabular-nums;min-width:665px}.h12app .ha-audit td{padding:7px 9px}.h12app .ha-audit .ha-picked td{background:#ebf3ff}.h12app .ha-audit .ha-home{color:var(--blue);font-weight:700}.h12app .ha-footer{display:flex;gap:7px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:740px){.h12app .ha-metrics{grid-template-columns:repeat(2,1fr)}.h12app .ha-metrics>div{border:1px solid #fff}.h12app .ha-modes{display:grid;grid-template-columns:1fr 1fr}.h12app .ha-modes button{font-size:13px;padding:8px 4px}.h12app .ha-tools{gap:7px}.h12app .ha-tools label{max-width:100%}.h12app .ha-event{min-width:157px}.h12app table :is(td,th){padding:9px}.h12app .ha-main{min-width:144px}.h12app .ha-scroll{max-height:80vh}}
+.h12app .ha-context{font-size:13px;border-left:3px solid #08795e;background:#effaf6;padding:10px 12px;color:#164a41;margin:9px 0}.h12app .ha-context strong{margin-right:8px}.h12app .ha-footer button:disabled{opacity:.55;cursor:default}
+
+/* vx169:css */
+
+.cmp-actions .vx-open{background:#e8f3ff;color:#1153ac;border-color:#a9c8ea;font-weight:650}
+#vx-panel{font:14px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#18324a;margin:15px 0;padding:16px;background:#fff;border:1px solid #c9d8e6;border-radius:12px;scroll-margin-top:var(--vx-offset,100px);min-width:0}
+#vx-panel[hidden],#vx-panel [hidden]{display:none!important}
+#vx-panel h3{margin:0;font-size:16px;letter-spacing:-.25px}
+#vx-panel .vx-muted,#vx-panel small{color:#536b81;font-size:12.5px;line-height:1.55}
+#vx-panel small{display:block;font-weight:400}
+#vx-panel p{margin:6px 0}#vx-panel p:empty{display:none}
+#vx-panel .vx-flex,#vx-panel .vx-head,#vx-panel .vx-title,#vx-panel .vx-filters,#vx-panel .vx-between{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#vx-panel .vx-head,#vx-panel .vx-between{justify-content:space-between}
+#vx-panel .vx-head{margin:14px 0 7px}
+#vx-panel>.vx-head{margin:0 0 6px}
+#vx-panel .vx-label{letter-spacing:1px;font-size:11px;font-weight:750;color:#1561b4;background:#e8f2ff;padding:5px 9px;border-radius:6px}
+#vx-panel button,#vx-panel select{padding:7px 10px;font-size:13px;font-weight:550;min-height:32px;max-width:100%;border:1px solid #bbcbd9;border-radius:7px;background:white;color:#1b3e5b;cursor:pointer}
+#vx-panel button:hover,#vx-panel select:hover{border-color:#3175b7;color:#125492;background:#f0f7ff}
+#vx-panel .vx-exit{background:#16334e;color:#fff;border-color:#16334e}
+#vx-panel .vx-section{background:#f3f7fb;padding:12px 14px;border:1px solid #dee7ef;border-radius:10px;margin:12px 0}
+#vx-panel .vx-section .vx-head{margin-top:0}
+#vx-panel .vx-fixture{font-weight:550;text-decoration:none;color:#243b52}
+#vx-panel .vx-fixture strong{color:#095bc2;font-weight:740}
+#vx-panel .vx-caption .vx-fixture{font-size:21px;letter-spacing:-.5px}
+#vx-panel a.vx-fixture:hover{text-decoration:underline}
+#vx-panel .vx-stats,#vx-panel .vx-forms,#vx-panel .vx-bars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}
+#vx-panel .vx-stat{padding:10px 12px;border:1px solid #dfe7ef;background:#fff;border-radius:8px}
+#vx-panel .vx-stat b{font-size:20px;letter-spacing:-.5px;display:block;margin:2px 0}
+#vx-panel .vx-forms{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:14px 0 4px}
+#vx-panel .vx-formbox{border-left:3px solid #afc8e3;padding-left:12px}
+#vx-panel .vx-formrow{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:6px 0;font-size:13px}
+#vx-panel .vx-formrow>span:first-child{min-width:72px;text-transform:capitalize}
+#vx-panel .vx-form{display:inline-flex;gap:2px;white-space:nowrap;vertical-align:middle}
+#vx-panel .vx-form span{font-size:11px;line-height:20px;text-align:center;border-radius:3px;width:18px;font-weight:700}
+#vx-panel .vx-W,#vx-panel .good{background:#d9f3e8;color:#006652}
+#vx-panel .vx-D{background:#e4e9ef;color:#395471}
+#vx-panel .vx-L{background:#ffe5de;color:#982c25}
+#vx-panel .vx-scroll{overflow:auto;max-width:100%;border:1px solid #dbe5ed;border-radius:9px;margin:9px 0}
+#vx-panel table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;font-size:13px}
+#vx-panel th,#vx-panel td{border:0;border-bottom:1px solid #e4eaf0;padding:7px 9px;vertical-align:middle;text-align:left}
+#vx-panel th{color:#365475;background:#edf3f8;font-size:12px;font-weight:660}
+#vx-panel tr:last-child td{border-bottom:0}
+#vx-panel tr.vx-in td{background:#f2faf8}
+#vx-panel tr.vx-picked td{background:#e9f4ff}
+#vx-panel .vx-tag{background:#edf1f6;color:#415a70;padding:3px 7px;border-radius:5px;font-weight:600;font-size:12px}
+#vx-panel .vx-tag.good{background:#d8f1e7;color:#006550}
+#vx-panel .vx-tag.warn{background:#fff0d3;color:#84470d}
+#vx-panel .vx-min{color:#075b9c;font-weight:650}
+#vx-panel .vx-na{color:#7a8a99}
+#vx-panel .vx-filters{padding:10px 12px;background:#f4f7fb;border-radius:8px;gap:10px 16px}
+#vx-panel label{font-size:13px;font-weight:500;max-width:100%}
+#vx-panel .vx-check{display:inline-flex;align-items:center;gap:5px}
+#vx-panel input[type=checkbox]{accent-color:#1b629e;margin:0}
+#vx-panel .vx-score{font-size:17px}
+#vx-panel .vx-detail:not(:empty){border-top:1px solid #dbe5ed;margin-top:12px;scroll-margin-top:var(--vx-offset,100px)}
+#vx-panel .vx-bars{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px;font-size:12px}
+#vx-panel .vx-track{height:5px;border-radius:3px;background:#e5edf5;margin-top:5px}
+#vx-panel .vx-fill{height:5px;border-radius:3px;background:#2976bb}
+#vx-panel .vx-help{margin-top:14px;padding-top:12px;border-top:1px solid #dce5ed}
+#vx-panel summary{cursor:pointer;font-weight:600}
+@media(max-width:850px){body:has(#vx-panel:not([hidden]))>header{position:static}#vx-panel .vx-formbox,#vx-panel .vx-stat,#vx-panel .vx-caption{min-width:0;overflow-wrap:anywhere}#vx-panel .vx-formrow{gap:4px}#vx-panel .vx-filters>label{min-width:0}#vx-panel .vx-formrow>span:first-child{min-width:60px}#vx-panel .vx-stats,#vx-panel .vx-bars{grid-template-columns:repeat(2,minmax(0,1fr))}#vx-panel .vx-forms{grid-template-columns:1fr;gap:10px}#vx-panel{padding:10px}#vx-panel .vx-stat{padding:8px}#vx-panel .vx-stat b{font-size:16px}#vx-panel .vx-section{padding:10px}#vx-panel .vx-caption .vx-fixture{font-size:17px}#vx-panel .vx-formrow small{flex-basis:100%}#vx-panel .vx-title{font-size:13px}}
+
+/* /vx169:css */
+</style><!-- cm-chase-h12-v1 --><!-- cm-vector-169-v1 --></head><body><header><h1>Corner Momentum</h1><div id="toolbar" hidden><label>Ngày / loại <select id="day"></select></label><label>Report <select id="kind"><option value="">Dashboard</option><option value="_legacy">Legacy</option><option value="_baseline_168">Baseline 1.6.8</option><option value="_classic">Classic + L15</option></select></label><button id="lock">Khóa</button><label title="Private plaintext export; includes saved notes even when matches are hidden">Review <select id="review-mode"><option value="day">Current day · all cards</option><option value="noted">Current day · notes only</option><option value="all">All saved note dates</option></select></label><button id="review-export" type="button">Download HTML + notes</button><small id="review-status" role="status" aria-live="polite"></small><button id="compare-open" type="button">So sánh liên ngày</button><button id="compare-tab" type="button">↗ Tab mới</button><button id="daily-open" type="button" hidden>Về báo cáo</button></div></header>
 <section id="login"><h2>Private research dashboard</h2><p>Nhập mật khẩu để giải mã báo cáo trên thiết bị của bạn.</p><form id="unlock"><label for="password">Mật khẩu</label><input id="password" type="password" required autocomplete="current-password"><label style="display:block;font-size:13px;margin:6px 0 12px"><input type="checkbox" id="remember"> Ghi nhớ mật khẩu trong phiên tab (refresh / tab so sánh). Chỉ dùng trên thiết bị tin cậy.</label><button id="submit" class="primary" type="submit">Mở báo cáo</button></form><p id="status" role="status"></p><small>AES-256-GCM · PBKDF2-SHA256 · Mặc định không lưu mật khẩu; nếu chọn ghi nhớ phiên, mật khẩu nằm trong sessionStorage, không gửi lên máy chủ. Chỉ mở từ địa chỉ HTTPS tin cậy.</small></section>
-<section id="compare" hidden><h2>Archive Explorer · So sánh liên ngày</h2><p class="cmp-meta">Báo cáo trước trận đã mã hóa. Mỗi dòng là một phía của trận, AH theo đội đó. Chỉ tải và giải mã các ngày được chọn; không dùng kết quả H2 tương lai. Những ngày cũ thiếu All Matches chỉ có candidate. HT thủ công chỉ có nếu đã ghi trên trình duyệt này.</p><div class="cmp-filter"><label>Từ ngày<input id="cmp-from" type="date"></label><label>Đến ngày<input id="cmp-to" type="date"></label><button id="cmp-all-days" type="button">Tất cả ngày</button><button id="cmp-load" class="primary" type="button">Tải / cập nhật archive</button><label>Tên đội / đối thủ / ID<input id="cmp-q" type="search"></label><label>Đội đang xét<input id="cmp-team" type="search" placeholder="Candidate name"></label><label>Giải đấu<input id="cmp-league" type="search" list="cmp-leagues" autocomplete="off" placeholder="Gõ tên giải…"><datalist id="cmp-leagues"></datalist><span id="cmp-league-count" class="cmp-meta"></span></label><label>AH min<input id="cmp-ahmin" type="number" step="0.25" placeholder="Không giới hạn"></label><label>AH max<input id="cmp-ahmax" type="number" step="0.25" placeholder="Không giới hạn"></label><label>Venue<select id="cmp-venue"><option value="">All</option><option value="home">Home</option><option value="away">Away</option></select></label><label>Membership<select id="cmp-member"><option value="">All</option><option value="yes">Watchlist</option><option value="no">Outside</option></select></label><label>Pattern / selection<input id="cmp-pattern" type="search" placeholder="TD_A44 / BOTH"></label><label>HT manual deficit<select id="cmp-gap"><option value="">All / unknown</option><option value="0">Draw / leading (gộp)</option><option value="1">1</option><option value="2">2</option><option value="3">3+</option></select></label><button id="cmp-reset">Reset filter</button></div><p id="cmp-progress" role="status"></p><p id="cmp-msg"></p><section id="sim-panel" hidden><div class="sim-tools"><h3>Similarity · Case tương đồng</h3><button id="sim-close" type="button">Đóng</button></div><div id="sim-target"></div><div class="sim-tools"><label>AH lệch tối đa <select id="sim-ah"><option value="0">Đúng AH</option><option value="0.25" selected>0.25</option><option value="0.5">0.50</option><option value="1">1.00</option></select></label><label><input id="sim-league" type="checkbox"> Chỉ cùng giải</label><label><input id="sim-same-day" type="checkbox"> Gồm cả cùng ngày</label><label><input id="sim-watch" type="checkbox"> Chỉ watchlist</label><button id="sim-refresh" type="button">Tính lại</button></div><p class="sim-muted">Cùng venue và vai trò AH bắt buộc. Tìm trong tất cả ngày OVER đã publish trước ngày case gốc; bỏ qua bộ lọc bảng chính. Điểm 0–100 là độ tương đồng mô tả, không phải xác suất thắng. Own ≥4 = góc riêng; Total ≥6 = tổng góc H2. Thiếu dữ liệu làm giảm điểm và được ghi rõ.</p><p id="sim-status" role="status"></p><div id="sim-results"></div></section><div id="cmp-pins"></div><dialog id="cmp-profile"><div><h3 id="cmp-profile-title"></h3><button id="cmp-profile-close" type="button">Đóng</button></div><div id="cmp-profile-body"></div></dialog><div id="cmp-results"></div><div class="cmp-nav"><button id="cmp-prev">Trước</button><span id="cmp-page"></span><button id="cmp-next">Sau</button></div></section><iframe id="report" title="Decrypted report" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" hidden></iframe><script>
+<section id="compare" hidden><h2>Archive Explorer · So sánh liên ngày</h2><p class="cmp-meta">Báo cáo trước trận đã mã hóa. Mỗi dòng là một phía của trận, AH theo đội đó. Danh sách chính tải khoảng ngày đã chọn. Khi so sánh, công cụ có thể mở thêm các ngày OVER trong lịch sử. Những ngày cũ thiếu All Matches chỉ có candidate. HT thủ công chỉ có nếu đã ghi trên trình duyệt này.</p><div class="cmp-filter"><label>Từ ngày<input id="cmp-from" type="date"></label><label>Đến ngày<input id="cmp-to" type="date"></label><button id="cmp-all-days" type="button">Tất cả ngày</button><button id="cmp-load" class="primary" type="button">Tải / cập nhật archive</button><label>Tên đội / đối thủ / ID<input id="cmp-q" type="search"></label><label>Đội đang xét<input id="cmp-team" type="search" placeholder="Candidate name"></label><label>Giải đấu<input id="cmp-league" type="search" list="cmp-leagues" autocomplete="off" placeholder="Gõ tên giải…"><datalist id="cmp-leagues"></datalist><span id="cmp-league-count" class="cmp-meta"></span></label><label>AH min<input id="cmp-ahmin" type="number" step="0.25" placeholder="Không giới hạn"></label><label>AH max<input id="cmp-ahmax" type="number" step="0.25" placeholder="Không giới hạn"></label><label>Venue<select id="cmp-venue"><option value="">All</option><option value="home">Home</option><option value="away">Away</option></select></label><label>Membership<select id="cmp-member"><option value="">All</option><option value="yes">Watchlist</option><option value="no">Outside</option></select></label><label>Pattern / selection<input id="cmp-pattern" type="search" placeholder="TD_A44 / BOTH"></label><label>HT manual deficit<select id="cmp-gap"><option value="">All / unknown</option><option value="0">Draw / leading (gộp)</option><option value="1">1</option><option value="2">2</option><option value="3">3+</option></select></label><button id="cmp-reset">Reset filter</button></div><p id="cmp-progress" role="status"></p><p id="cmp-msg"></p><section hidden id="vx-panel" aria-label="Vector H12"></section><section hidden id="h12-panel" class="h12app" aria-label="Chase H12"></section><section id="sim-panel" hidden><div class="sim-tools"><h3>Similarity · Case tương đồng</h3><button id="sim-close" type="button">Đóng</button></div><div id="sim-target"></div><div class="sim-tools"><label>AH lệch tối đa <select id="sim-ah"><option value="0">Đúng AH</option><option value="0.25" selected>0.25</option><option value="0.5">0.50</option><option value="1">1.00</option></select></label><label><input id="sim-league" type="checkbox"> Chỉ cùng giải</label><label><input id="sim-same-day" type="checkbox"> Gồm cả cùng ngày</label><label><input id="sim-watch" type="checkbox"> Chỉ watchlist</label><button id="sim-refresh" type="button">Tính lại</button></div><p class="sim-muted">Cùng venue và vai trò AH bắt buộc. Tìm trong tất cả ngày OVER đã publish trước ngày case gốc; bỏ qua bộ lọc bảng chính. Điểm 0–100 là độ tương đồng mô tả, không phải xác suất thắng. Own ≥4 = góc riêng; Total ≥6 = tổng góc H2. Thiếu dữ liệu làm giảm điểm và được ghi rõ.</p><p id="sim-status" role="status"></p><div id="sim-results"></div></section><div id="cmp-pins"></div><dialog id="cmp-profile"><div><h3 id="cmp-profile-title"></h3><button id="cmp-profile-close" type="button">Đóng</button></div><div id="cmp-profile-body"></div></dialog><div id="cmp-results"></div><div class="cmp-nav"><button id="cmp-prev">Trước</button><span id="cmp-page"></span><button id="cmp-next">Sau</button></div></section><iframe id="report" title="Decrypted report" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" hidden></iframe><script>
 'use strict';
-const dates=["20261226", "20261225", "20261224", "20261223", "20261222", "20261221", "20261220", "20261219", "20261218", "20261217", "20261216", "20261215", "20261214", "20261213", "20261212", "20261211", "20261210", "20261209", "20261208", "20261207", "20261206", "20261205", "20261204", "20261203", "20261202", "20261201", "20261130", "20261129", "20261129_under", "20261128", "20261128_under", "20261127", "20261126"];
+const dates=["20261226", "20261225", "20261224", "20261223", "20261222", "20261221", "20261220", "20261219", "20261218", "20261217", "20261216", "20261215", "20261214", "20261213", "20261212", "20261211", "20261210", "20261209", "20261208", "20261207", "20261206", "20261205", "20261204", "20261203", "20261202", "20261201", "20261130", "20261129", "20261129_under", "20261128", "20261128_under", "20261127", "20261126", "20261124"];
 const $=id=>document.getElementById(id);let password=null, bundle=null, generation=0, frameToken=null;
 const SESSION="cm.session.password.v2", TRACK="cm.track.v2:", JOURNAL="cm.journal.v1:";
 function stored(k,session=false){try{return (session?sessionStorage:localStorage).getItem(k)}catch{return null}}
@@ -48,7 +116,7 @@ const fmt=v=>v==null||v===''?'—':typeof v==='number'?v.toFixed(2):String(v);
 const iso=d=>d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6,8);
 const archiveDays=dates.filter(d=>!d.endsWith('_under'));
 function clearCompare(){resetSimilarity();scanEpoch++;archive=[];updateLeagues();pins.clear();page=0;$('cmp-results').replaceChildren();$('cmp-pins').replaceChildren();$('cmp-progress').textContent='';$('cmp-msg').textContent='';$('cmp-load').disabled=false;}
-function switchMode(){if(!password)return;const cmp=location.hash==='#compare';$('compare').hidden=!cmp;$('report').hidden=cmp;$('daily-open').hidden=!cmp;$('compare-open').hidden=cmp;$('day').disabled=cmp;$('kind').disabled=cmp||$('day').value.endsWith('_under');if(!cmp)show();else if(!archive.length)$('cmp-progress').textContent='Chọn khoảng ngày rồi bấm Tải / cập nhật archive.';}
+function switchMode(){if(!password)return;if(location.hash!=='#compare'){VectorPanel.close();closeH12();}const cmp=location.hash==='#compare';$('compare').hidden=!cmp;$('report').hidden=cmp;$('daily-open').hidden=!cmp;$('compare-open').hidden=cmp;$('day').disabled=cmp;$('kind').disabled=cmp||$('day').value.endsWith('_under');if(!cmp)show();else if(!archive.length)$('cmp-progress').textContent='Chọn khoảng ngày rồi bấm Tải / cập nhật archive.';}
 $('compare-open').onclick=()=>{location.hash='compare'};$('daily-open').onclick=()=>{location.hash='daily'};window.addEventListener('hashchange',switchMode);
 $('compare-tab').onclick=()=>{if(!stored(SESSION,true)){if(!confirm('Bạn chưa bật ghi nhớ phiên. Tab mới có thể yêu cầu mật khẩu. Mở tiếp?'))return;}const w=window.open(location.pathname+'#compare','_blank');if(w)try{w.opener=null}catch{};};
 // Older All Matches reports do not contain structured sides; read their explicit summary + metrics.
@@ -72,14 +140,774 @@ function simPair(v){return String(v??'').split(/\s+\/\s+/);}
 function simMetricMap(root){const m={};for(const tr of root?.querySelectorAll('table:first-of-type tr')||[]){if(tr.cells.length===2)m[tr.cells[0].textContent.trim()]=tr.cells[1].textContent.trim();}return m;}
 function simSafeLink(href,id){try{const u=new URL(href);if(u.protocol==='https:'&&['www.totalcorner.com','totalcorner.com'].includes(u.hostname)&&u.pathname.startsWith('/stats/')&&u.pathname.split('/').pop()===String(id))return u.href;}catch{}return null;}
 function parseReport(html){const p=parseReportBase(html);for(const r of p.records){const d=new DOMParser().parseFromString(r.html||'','text/html');r.sides=r.sides?.length?r.sides:oldSides(r);const link=[...d.querySelectorAll('a[href]')].map(a=>simSafeLink(a.getAttribute('href'),r.id)).find(Boolean)||null;
- for(const a of r.sides){a.matchLink=link;const detail=[...d.body.children].find(x=>x.tagName==='DETAILS'&&!x.classList.contains('ss-panel')&&x.querySelector('summary')?.textContent?.split(' · AH ')[0]===a.team);const m=simMetricMap(detail);const [h6,h12]=simPair(m['Legacy H6 / H12']);a.h6=simNum(h6);a.h12=simNum(h12);
+ for(const a of r.sides){a.matchLink=link;const detail=[...d.body.children].find(x=>x.tagName==='DETAILS'&&!x.classList.contains('ss-panel')&&x.querySelector('summary')?.textContent?.split(' · AH ')[0]===a.team);a.audit=H12.read(detail||(p.coverage==='Watchlist only'?d.querySelector('article'):null));a.vForm=VectorArchive.getForm(detail);const m=simMetricMap(detail);const [h6,h12]=simPair(m['Legacy H6 / H12']);a.h6=simNum(h6);a.h12=simNum(h12);
  for(const [key,label] of [['own4','Own H2 ≥4'],['total6','Total H2 ≥6']]){const [v6,v12]=simPair(m[label]);a[key+'r6']=simRate(v6)||simRate(typeof a[key]==='string'?a[key]:`${a[key]}/${a.n6}`);a[key+'r12']=simRate(v12);}
  if(!detail){const card=d.querySelector('article');const met={};for(const x of card?.querySelectorAll('.metric')||[])met[x.querySelector('small')?.textContent]=x;for(const [k,l] of [['h6','Legacy H6 /70'],['h12','Legacy H12 /70']])a[k]=simNum(met[l]?.querySelector('b')?.textContent.split('±')[0].trim());for(const [k,l] of [['own4','Own ≥4 · H6/H12'],['total6','Total ≥6 · H6/H12']]){const bs=met[l]?.querySelectorAll('b');a[k+'r6']=simRate(bs?.[0]?.textContent)||a[k+'r6'];a[k+'r12']=simRate(bs?.[1]?.textContent);} }
  // Older watchlist-only records already have actual side and team. Extract opponent from the title if necessary.
  if(!detail&&a.opponent===r.name){const names=String(r.name).split(' vs ');if(names.length===2)a.opponent=names[a.side==='home'?1:0];}
  } }return p;}
+/* Chase H12 | chronological comparisons, candidate perspective. No scoring gates or live data. */
+const H12 = (()=>{
+'use strict';
+const sign=Math.sign,clip=x=>Math.max(0,1-Math.abs(x)),same=(a,b)=>sign(a)===sign(b);
+function validDay(d){
+ if(!/^\d{4}-\d\d-\d\d$/.test(d))return false;
+ const x=Date.parse(d+'T00:00:00Z');
+ return Number.isFinite(x)&&new Date(x).toISOString().slice(0,10)===d;
+}
+function read(root){
+ if(!root)return [];
+ const section=[...root.querySelectorAll('details')].find(x=>/^(?:Chase H12 audit|Historical H12)\b/i.test(x.querySelector('summary')?.textContent.trim()||''));
+ const tbl=section?.querySelector('table');
+ if(!tbl)return [];
+ const cols=[...tbl.querySelectorAll('thead th')].map(e=>e.textContent.trim());
+ const indices=['Date','Venue','AH','Opponent','HT → FT','Corners','Chase min','Own in chase'].map(k=>cols.indexOf(k));
+ if(indices.includes(-1))return [];
+ return [...tbl.querySelectorAll('tbody tr')].slice(0,12).map(row=>{
+  const [d,v,a,opp,score,cor,min,kc]=indices.map(i=>row.cells[i]?.textContent.trim()||'');
+  const g=score.match(/^(?:SCORE )?HT (\d+)-(\d+), FT (\d+)-(\d+)$/i),b=cor.match(/^HT (\d+)-(\d+), H2 (\d+)-(\d+)$/i);
+  if(!g||!b||!validDay(d)||!['H','A'].includes(v)||!opp||!/^[-+]?\d+(?:\.\d+)?$/.test(a)||!/^\d+$/.test(min)||!/^\d+$/.test(kc))return null;
+  const [ht,ha,ft,fa]=g.slice(1).map(Number),[hf,ho,c,o]=b.slice(1).map(Number);
+  return {d,v,ah:+a,opp,ht,ha,ft,fa,hf,ho,c,o,m:+min,k:+kc};
+ });
+}
+const dayNum=d=>String(d).replace(/-/g,'');
+function validate(rows,day){
+ return (rows||[]).slice(0,12).map(x=>{
+  if(!x||!validDay(x.d)||dayNum(x.d)>=day||!['H','A'].includes(x.v)||!x.opp||!Number.isFinite(x.ah))return null;
+  if(![x.ht,x.ha,x.ft,x.fa,x.hf,x.ho,x.c,x.o,x.m,x.k].every(n=>Number.isSafeInteger(n)&&n>=0)||x.ft<x.ht||x.fa<x.ha||x.k>x.c||x.m<1||x.m>45)return null;
+  return x;
+ });
+}
+function compare(x,y,tol){
+ const ah= Math.abs(x.ah-y.ah),ht=x.ht-x.ha,h2=y.ht-y.ha,ft=x.ft-x.fa,f2=y.ft-y.fa;
+ const goals=x.ft-x.ht,goals2=y.ft-y.ht;
+ const delta=x.c-x.o,d2=y.c-y.o;
+ const outputs=x.k>=8?y.k>=8:x.k>=4?y.k>=4:x.k<=2?y.k<=2:y.k===3;
+ const tests={
+  'sân':x.v===y.v,'AH':same(x.ah,y.ah)&&ah<=tol+1e-8,'HT':same(ht,h2),'FT':same(ft,f2),
+  'bàn H2':(goals===0)===(goals2===0),'phút':x.m>=40?y.m>=40:Math.abs(x.m-y.m)<=8,
+  'góc chase':outputs,'góc H2':same(delta,d2)&&(x.c>2||y.c<=2)
+ };
+ const missed=Object.keys(tests).filter(k=>!tests[k]);
+ const score=20*(same(x.ah,y.ah)?clip(ah):0)+10*same(ht,h2)+8*same(ft,f2)+10*tests['bàn H2']+
+   10*clip((x.m-y.m)/30)+20*clip((x.k-y.k)/6)+10*same(delta,d2)+6*clip((x.c-y.c)/6)+6*clip((x.o-y.o)/5);
+ const identical=['v','ah','ht','ha','ft','fa','c','o','k','m'].every(k=>x[k]===y[k]);
+ return {missed,ok:!missed.length,score,tests,identical};
+}
+const teamKey=r=>String(r.teamid||r.team.trim().toLowerCase());
+const elapsed=s=>(Date.parse(s[0].d)-Date.parse(s.at(-1).d))/86400000;
+function prior(a,j,tol){
+ const base=a[j];if(!base)return -1;
+ for(let i=j+1;i<a.length;i++){
+  const h=a[i];
+  if(!h||h.d>=a[i-1].d)return -1;
+  if(h.v===base.v&&same(h.ah,base.ah)&&Math.abs(h.ah-base.ah)<=tol+1e-8)return i;
+ }
+ return -1;
+}
+function search(t,pool,opts={}){
+ const {mode='head',slot=0,tol=.25,ahOnly=false,context=false,watch=false,league=false,current=.25,within=0,strict=false,literal=false,sameVenue=false}=opts;
+ const single=mode==='row',recent=mode==='head',pair=mode==='pair';
+ 
+ const refIndices=single?[slot]:pair?[slot,prior(t.audit,slot,tol)]:[0,1,2];
+ const anchor=refIndices.map(i=>t.audit[i]);
+ const empty={rank:[],total:0,venue:0,ahCount:0,pace:0,contexts:[],matched:0,identical:0,excluded:0,usable:0,parents:0,anchor,refIndices,days:0};
+ if(!anchor.every(Boolean)||anchor.some((h,i)=>i&&h.d>=anchor[i-1].d))return {...empty,reason:pair?'Chưa tìm được lần trước cùng sân, cùng vai trò AH và trong biên AH. Chọn dòng khác hoặc nới biên.':'Mốc gốc thiếu dữ liệu hoặc sai thứ tự ngày. Hãy chọn một dòng hợp lệ.'};
+ const n=anchor.length,main=anchor.findIndex(x=>x.v===t.side[0].toUpperCase());
+ const weights=single?[1]:pair?[55,45]:[35,30,25];if(!single&&!pair&&main>=0)weights[main]+=10;
+ const denom=weights.reduce((a,b)=>a+b,0);
+ const unique=new Map();
+ for(const r of pool){
+  if(r.day>=t.day||String(r.id)===String(t.id))continue;
+  const k=r.id+':'+r.side;
+  if(!unique.has(k)||unique.get(k).day>r.day)unique.set(k,r);
+ }
+ const out={...empty},seen=new Set(),days=new Set(),results=[];
+ const isSameTeam=r=>r.teamid&&t.teamid?String(r.teamid)===String(t.teamid):r.team.trim().toLowerCase()===t.team.trim().toLowerCase();
+ for(const r of unique.values()){
+  if(watch&&!r.selected||league&&(!t.league||!r.league||t.league.toLowerCase()!==r.league.toLowerCase()))continue;
+  if((recent||sameVenue)&&t.side!==r.side)continue;
+  if(recent&&Number.isFinite(t.ah)&&current!==null&&(!Number.isFinite(r.ah)||!same(t.ah,r.ah)||Math.abs(t.ah-r.ah)>current+1e-8))continue;
+  out.parents++;days.add(r.day);
+  const a=r.audit||[];if(a.length<n){out.excluded++;continue}
+  for(let j=0;j<=(recent?0:a.length-n);j++){
+   const indices=single?[j]:pair?[j,prior(a,j,tol)]:[j,j+1,j+2];
+   const h=indices.map(i=>a[i]);
+   if(h.some((x,i)=>!x||dayNum(x.d)>=r.day||(i&&x.d>=h[i-1].d))){out.excluded++;continue}
+   if(isSameTeam(r)&&h.some(x=>anchor.some(ref=>ref.d===x.d&&ref.v===x.v&&ref.opp.toLowerCase()===x.opp.toLowerCase())))continue;
+   if(within&&elapsed(h)>within)continue;
+   if(!recent){
+    const key=JSON.stringify([teamKey(r),h.map(x=>[x.d,x.v,x.opp.toLowerCase(),x.ah,x.ht,x.ha,x.ft,x.fa,x.c,x.o,x.k,x.m])]);
+    if(seen.has(key))continue;
+    seen.add(key);
+   }
+   out.total++;
+   if(!h.every((x,i)=>x.v===anchor[i].v))continue;
+   out.venue++;
+   const pairs=h.map((x,i)=>compare(anchor[i],x,tol));
+   const band=pairs.every(p=>p.tests.AH);
+   if(band)out.ahCount++;
+   if(band&&pairs.every(p=>p.tests['phút']&&p.tests['bàn H2']))out.pace++;
+   const contextual=band&&pairs.every(p=>p.tests.HT&&p.tests.FT&&p.tests['phút']&&p.tests['bàn H2']);
+   if(contextual)out.contexts.push(h.map(x=>x.k));
+   if((ahOnly&&!band)||(context&&!contextual))continue;
+   const hits=pairs.filter(p=>p.ok).length;
+   if(hits===n)out.matched++;
+   const identical=pairs.every(p=>p.identical);
+   if(identical)out.identical++;
+   if((strict&&hits!==n)||(literal&&!identical))continue;
+   const score=pairs.reduce((s,p,i)=>s+p.score*weights[i],0)/denom;
+   results.push({r,j,h,indices,pairs,band,identical,score,hits,span:elapsed(h)});
+  }
+ }
+ results.sort((a,b)=>Number(b.hits===n)-Number(a.hits===n)||b.score-a.score||b.hits-a.hits||a.span-b.span||b.r.day.localeCompare(a.r.day)||String(a.r.id).localeCompare(String(b.r.id)));
+ out.rank=results;out.days=days.size;out.weights=weights;out.usable=results.length;
+ return out;
+}
+return {read,validate,compare,search,elapsed};
+})();
+
+/* Each instance lives only as long as its container. All archive strings enter as text. */
+function h12View(host,t,rows,api={}){
+ const el=(name,value,cls)=>{const a=document.createElement(name);if(value!=null)a.textContent=value;if(cls)a.className=cls;return a};
+ const div=cls=>el('div',null,cls),small=s=>el('small',s),txt=s=>el('p',s,'ha-mute');
+ const btn=(s,fn)=>{const b=el('button',s);b.type='button';b.onclick=fn;return b};
+ const check=(s,def=false)=>{const label=el('label',null,'ha-check'),f=el('input');f.type='checkbox';f.checked=def;label.append(f,s);tools.append(label);return f};
+ const sel=(s,opts,v)=>{const label=el('label',s),f=el('select');for(const [k,l] of opts)f.append(new Option(l,k));f.value=v;label.append(f);tools.append(label);return f};
+ const ah=x=>Number.isFinite(x)?(x>0?'+':'')+x.toFixed(2):'—';
+ const day=d=>d.slice(6,8)+'/'+d.slice(4,6)+'/'+d.slice(0,4);
+ const date=d=>day(d.replace(/-/g,''));
+ const venue=r=>r.side==='home'?'H':'A';
+ const split=(a,b)=>a+'–'+b;
+ const goals=h=>split(h.ht,h.ha)+' → '+split(h.ft,h.fa);
+ const title=s=>el('strong',s);
+ function table(names,cls=''){
+  const wrap=div('ha-scroll '+cls),tab=el('table'),head=el('thead'),r=el('tr'),body=el('tbody');
+  for(const a of names){const c=el('th',a);c.scope='col';r.append(c)}
+  head.append(r);tab.append(head,body);wrap.append(tab);return [wrap,body];
+ }
+ function auditOf(r,picks=[],ref=false){
+  const [wrap,body]=table(['#','Ngày','Sân · AH','Đối thủ','HT → FT','Góc HT','Góc H2','Góc chase','Phút',...(ref?['Tìm']:[])],'ha-audit');
+  r.audit.forEach((h,i)=>{
+   const a=el('tr',null,picks.includes(i)?'ha-picked':'');a.append(el('td',i+1));
+   if(!h){const err=el('td','Thiếu hoặc sai dữ liệu. Giữ nguyên vị trí.');err.colSpan=ref?9:8;a.append(err)}
+   else{
+    a.append(el('td',date(h.d)),el('td',h.v+' '+ah(h.ah),h.v===venue(t)?'ha-home':''),el('td',h.opp),el('td',goals(h)),el('td',split(h.hf,h.ho)),el('td',split(h.c,h.o)),el('td',h.k),el('td',h.m+'′'));
+    if(ref){const cell=el('td');cell.append(btn('So dòng '+(i+1),()=>preset({mode:'row',slot:i})));a.append(cell)}
+   }
+   body.append(a);
+  });return wrap;
+ }
+ host.hidden=false;host.classList.add('h12app');host.replaceChildren();
+ const top=div('ha-top'),name=t.team+(t.opponent?' vs '+t.opponent:'');
+ top.append(el('h2','Chase H12 · '+name));if(api.close)top.append(btn('Đóng',api.close));host.append(top);
+ host.append(txt(day(t.day)+' · '+venue(t)+' · '+(t.ah==null?'Chưa có AH hiện tại':('AH '+ah(t.ah)))+' · '+t.audit.filter(Boolean).length+' dòng hợp lệ. '+(api.info||'')));
+ if(!t.audit.some(Boolean)){host.append(el('p','Báo cáo này thiếu bảng Chase H12 đọc được. Không thể suy ra chuỗi từ điểm trung bình.','ha-notice'));return}
+ const original=el('details');original.append(el('summary','Xem toàn bộ audit gốc và chọn dòng để so'),auditOf(t,[],true));host.append(original);
+ const modes=div('ha-modes'),legend=txt(''),tools=div('ha-tools'),result=div('ha-result');
+ let mode=api.start||'head';
+ const labels={head:'Ba trận gần nhất',roll:'Chuỗi trong H12',pair:'Cặp cùng sân & AH',row:'Từng trận'};
+ const tips={
+  head:'So đúng ba dòng đầu của hai đội. Trận trên lịch phải cùng sân với trận gốc. Dòng đầu là lần chase mới nhất.',
+  roll:'Trượt ba dòng liên tiếp trong mỗi H12, giữ thứ tự sân từ mới đến cũ. Kết quả có thể nằm sâu trong lịch sử của đội.',
+  pair:'Từ mỗi dòng, lấy lần trước gần nhất cùng sân, cùng vai trò và trong biên AH. Không bỏ qua lần trước chỉ vì kết quả khác ý.',
+  row:'Tìm các lần chase cùng sân với dòng đã chọn ở bất kỳ vị trí nào trong H12. Đối chiếu trạng thái bàn và sản lượng góc.'
+ };
+ for(const [k,v] of Object.entries(labels)){const b=btn(v,()=>{mode=k;render()});b.dataset.mode=k;modes.append(b)}
+ const slots=t.audit.flatMap((x,i)=>x?[[i,'#'+(i+1)+' · '+x.opp+' · '+x.v+' '+ah(x.ah)]]:[]);
+ const slot=sel('Mốc tham chiếu',slots,slots[0][0]);
+ const source=sel('Nguồn so sánh',[['all','Tất cả đã đọc'],['watch',api.demo?'Legacy / Watchlist':'Chỉ Watchlist'],...(api.demo?[['old','Chỉ legacy_pass']]:[])],'all');
+ const bands=[['0','Đúng AH'],['0.25','±0,25'],['0.5','±0,50'],['1','±1,00']];
+ const tol=sel('Biên AH lịch sử',bands,'0.25');
+ const current=sel('AH trận trên lịch',[...bands,['off','Không lọc']],'0.25');
+ const span=sel('Độ dài chuỗi',[[0,'Bất kỳ'],[21,'≤ 21 ngày'],[30,'≤ 30 ngày'],[60,'≤ 60 ngày']],0);
+ let from=null;
+ if(!api.demo){from=el('input');from.type='date';from.max=t.day.slice(0,4)+'-'+t.day.slice(4,6)+'-'+t.day.slice(6);const l=el('label','Từ báo cáo');l.append(from);tools.append(l)}
+ const league=check('Cùng giải trên lịch'),band=check('Đúng biên AH'),ctx=check('Cùng thế trận'),strict=check('Khớp đủ điều kiện'),literal=check('Trùng số liệu');
+ const fine=el('details');
+ fine.append(el('summary','Cách lọc và đọc điểm'),
+ txt('Cùng thế trận lọc theo sân, vai trò và biên AH, trạng thái HT và FT, có ghi bàn H2 hay không và thời lượng chase. Góc được để mở để so phân bố. Khớp đủ điều kiện áp thêm tiêu chí góc. Trùng số liệu đòi hỏi cùng sân, AH chính xác, tỷ số HT và FT, góc H2 của hai đội, số phút và góc riêng trong chase. Không bắt buộc trùng góc hiệp một.'),
+ txt('Khớp đủ khi từng dòng cùng sân, cùng vai trò AH và trong biên, cùng trạng thái HT và FT (dẫn, hòa, thua), cùng có hoặc không ghi bàn H2, cùng kết quả góc H2 (hơn, bằng, kém) và đạt điều kiện số góc cùng thời lượng chase. AH 0 được xét riêng.'),
+ txt('Nếu mốc chase ≥40 phút thì đối chiếu ≥40 phút. Dưới 40 phút dùng sai số 8 phút. Với mốc 0–2 góc chase lấy 0–2, với 3 lấy 3, với 4–7 lấy ≥4 và với ≥8 lấy ≥8. Nếu đội gốc chỉ có tối đa 2 góc H2, đội so sánh cũng phải vậy.'),
+ txt('Ưu tiên kết quả khớp đủ, sau đó xếp theo điểm mô tả. Mỗi dòng có 20 điểm AH, 10 trạng thái HT, 8 trạng thái FT, 10 có ghi bàn H2, 10 số phút chase, 20 số góc trong chase, 10 kết quả góc H2, 6 góc riêng và 6 góc đối phương. Các trị số giảm tuyến tính về 0 khi lệch lần lượt 1 AH, 30 phút, 6 góc chase, 6 góc riêng hoặc 5 góc đối phương. Khác vai trò AH mất cả 20 điểm.'),
+ txt('Chuỗi ba trận có trọng số 35, 30, 25 từ mới đến cũ, cộng 10 cho lần đầu trùng sân của trận gốc, rồi chuẩn hóa. Cặp dùng 55 và 45. Đây là trọng số thử nghiệm, điểm không biểu thị xác suất. Độ dài chuỗi được hiển thị và có thể lọc riêng.'),
+ txt('Chỉ dùng báo cáo trước ngày gốc và dữ liệu trước ngày báo cáo. Không dùng kết quả trận trên lịch để xếp hạng. Khi tìm sâu trong H12, chuỗi lặp của cùng đội được tính một lần theo đội, ngày và chi tiết. Bỏ chuỗi trùng trận với mốc gốc của cùng đội. Các chuỗi có thể chồng lấn. Liên kết tên đội mở trận trên lịch chứa audit. Giải trên lịch có thể khác giải trong lịch sử.'));
+ host.append(modes,legend,tools,result,fine);
+ function cellEvent(h,i,p){
+  const td=el('td',null,'ha-event');td.append(small('#'+(i+1)+' · '+date(h.d)),el('span',h.opp,'ha-op'));
+  if(h.league)td.append(small(h.league+(h.red?' · Có thẻ đỏ':'')));
+  td.append(el('div',h.v+' '+ah(h.ah)+'  ·  '+goals(h),'ha-nums'));
+  const line=div('ha-row');line.append(el('b','H2 '+split(h.c,h.o),'ha-num'),el('span',h.k+' góc / '+h.m+'′'));td.append(line);
+  const bar=div('ha-track'),ink=el('i');ink.style.width=Math.min(100,h.k/12*100)+'%';ink.style.background=h.k>=4?'#008471':h.k<3?'#bd6534':'#4379b3';bar.append(ink);td.append(bar);
+  if(p)td.append(el('span',p.ok?'Khớp mốc':'Lệch '+p.missed.join(', '),'ha-flag'+(p.ok?' ha-yes':'')));
+  if(h.mid)td.append(small('ID '+h.mid));
+  return td;
+ }
+ function mainCell(r,isRef){
+  const a=el('td',null,'ha-main');let h=title(r.team);
+  if(r.matchLink&&/^https:\/\/(?:www\.)?totalcorner\.com\/stats\//i.test(r.matchLink)){
+   h=el('a',r.team+' ↗');h.href=r.matchLink;h.target='_blank';h.rel='noopener noreferrer';h.title='Trận trên lịch chứa H12';
+  }
+  a.append(h);if(r.opponent)a.append(small('vs '+r.opponent));
+  a.append(small(day(r.day)+' · '+venue(r)+' '+ah(r.ah)),small(r.league||''));
+  if(!isRef)a.append(small(r.selected?'Watchlist':'Ngoài Watchlist'));
+  return a;
+ }
+ function render(){
+  const single=mode==='row',recent=mode==='head';
+  for(const b of modes.children)b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
+  slot.parentNode.hidden=!(single||mode==='pair');current.parentNode.hidden=!recent||!Number.isFinite(t.ah);
+  span.parentNode.hidden=single;legend.textContent=tips[mode];
+  const options={mode,slot:+slot.value,tol:+tol.value,current:current.value==='off'?null:+current.value,within:single?0:+span.value,watch:source.value==='watch',league:league.checked,strict:strict.checked,literal:literal.checked,ahOnly:band.checked,context:ctx.checked};
+  const pool=rows.filter(r=>(source.value!=='old'||r.legacy)&&(!from?.value||r.day>=from.value.replace(/-/g,'')));
+  const out=H12.search(t,pool,options);
+  result.replaceChildren();
+  if(out.reason){result.append(el('p',out.reason,'ha-notice'));return}
+  const n=out.anchor.length;
+  const metrics=div('ha-metrics');
+  for(const [v,s] of [[out.total,single?'Lần chase hợp lệ':recent?'Đội có đủ ba dòng':mode==='roll'?'Chuỗi ba trận hợp lệ':'Cặp hợp lệ'],[out.venue,'Cùng thứ tự sân '+out.anchor.map(h=>h.v).join(' · ')],[out.ahCount,'Đúng biên AH · '+n+' mốc'],[out.matched,'Khớp đủ '+n+'/'+n+' mốc']]){
+   const item=div();item.append(el('b',v.toLocaleString('vi-VN')),el('span',s));metrics.append(item);
+  }
+  result.append(metrics);
+  const refSpan=H12.elapsed(out.anchor);
+  result.append(txt('Đã xét '+out.parents+' lượt đội từ '+out.days+' ngày báo cáo. Trong '+out.ahCount+' kết quả đúng sân và biên AH, có '+out.pace+' khớp thêm thời lượng chase và tình trạng ghi bàn H2.'+(single?'':' Chuỗi gốc kéo dài '+refSpan+' ngày.')));
+  if(single&&out.contexts.length){
+   const ks=out.contexts.map(k=>k[0]).sort((a,b)=>a-b),mid=(ks.length-1)/2;
+   const med=(ks[Math.floor(mid)]+ks[Math.ceil(mid)])/2;
+   const desc=el('p',null,'ha-context');
+   desc.append(title('Cùng thế trận · '+ks.length+' lần'),document.createTextNode('  Trung vị '+String(med).replace('.',',')+' góc chase. '+ks.filter(k=>k>=4).length+' lần đạt ≥4, '+ks.filter(k=>k>=8).length+' lần đạt ≥8 và '+ks.filter(k=>k>=out.anchor[0].k).length+' lần đạt ít nhất '+out.anchor[0].k+' như mốc gốc. Tính trước khi lọc theo góc.'));
+   result.append(desc);
+  }
+  result.append(txt('Trùng toàn bộ số liệu của '+n+' mốc theo tiêu chí bên dưới · '+out.identical+'.'));
+  if(!out.matched||!out.rank.length)result.append(el('p',out.rank.length?'Không có trường hợp khớp đủ. Bảng dưới ghi rõ từng điểm khác.':'Không có trường hợp khớp bộ lọc này. Có thể nới biên AH hoặc bỏ điều kiện lọc.','ha-notice'));
+  const [wrap,body]=table(['Trận chứa audit',...out.refIndices.map((i,k)=>'Mốc #'+(i+1)+'  ·  '+out.anchor[k].v+' '+ah(out.anchor[k].ah)),'Độ giống','Đối chiếu']);
+  const ref=el('tr',null,'ha-ref');ref.append(mainCell(t,true));
+  out.anchor.forEach((h,k)=>ref.append(cellEvent(h,out.refIndices[k])));
+  ref.append(el('td','Mốc gốc'),el('td',single?'Một trận':refSpan+' ngày'));body.append(ref);
+  result.append(wrap);
+  let page=0,limit=12;
+  const footer=div('ha-footer'),label=txt(''),pager=div('ha-row');
+  const prev=btn('Trước',()=>{page--;fill();wrap.scrollTop=0}),next=btn('Sau',()=>{page++;fill();wrap.scrollTop=0});
+  pager.append(prev,next);footer.append(label,pager);result.append(footer);
+  function fill(){
+   body.replaceChildren(ref);
+   for(const hit of out.rank.slice(page*limit,(page+1)*limit)){
+    const row=el('tr');row.append(mainCell(hit.r,false));hit.h.forEach((h,k)=>row.append(cellEvent(h,hit.indices[k],hit.pairs[k])));
+    const score=el('td',null,'ha-points');score.append(el('b',hit.score.toFixed(1).replace('.',',')+'/100'),el('span',hit.hits+'/'+n+' mốc','ha-flag'+(hit.hits===n?' ha-yes':'')));
+    if(!single)score.append(small(hit.span+' ngày'));if(!hit.band)score.append(small('Ngoài biên AH'));if(hit.identical)score.append(small('Trùng số liệu'));
+    const actions=el('td'),controls=div('ha-row');actions.style.minWidth='108px';
+    const more=el('tr'),all=el('td');all.colSpan=n+3;more.hidden=true;more.append(all);
+    const toggle=btn('Xem H12',()=>{more.hidden=!more.hidden;if(!more.hidden&&!all.childNodes.length)all.append(auditOf(hit.r,hit.indices));toggle.textContent=more.hidden?'Xem H12':'Thu gọn'});controls.append(toggle);
+    if(api.profile)controls.append(btn('Profile',()=>api.profile(hit.r)));
+    if(api.pair)controls.append(btn('Ghim cặp',()=>api.pair(hit.r)));
+    actions.append(controls);row.append(score,actions);body.append(row,more);
+   }
+   prev.disabled=!page;next.disabled=(page+1)*limit>=out.rank.length;pager.hidden=out.rank.length<=limit;
+   label.textContent=out.rank.length?'Hiện '+(page*limit+1)+'–'+Math.min((page+1)*limit,out.rank.length)+' / '+out.rank.length+' · Thanh màu biểu thị số góc riêng trong chase, tối đa 12.':'Chỉ hiện mốc gốc.';
+  }
+  fill();
+ }
+ function preset(p){
+  mode=p.mode;slot.value=String(p.slot??0);if(p.tol!==undefined)tol.value=String(p.tol);if(p.source)source.value=p.source;
+  band.checked=!!p.band;ctx.checked=!!p.context;strict.checked=!!p.strict;literal.checked=false;league.checked=false;span.value='0';original.open=false;
+  render();host.scrollIntoView({block:'start'});
+ }
+ tools.addEventListener('change',render);render();return preset;
+}
+
+let h12Epoch=0;
+function closeH12(){
+ h12Epoch++;const host=$('h12-panel');host.hidden=true;host.replaceChildren();
+}
+async function startH12(t){VectorPanel.close();
+ const pw=password,g=generation;
+ if(!pw)return;
+ simEpoch++;simTarget=null;$('sim-panel').hidden=true;$('sim-results').replaceChildren();
+ const epoch=++h12Epoch,host=$('h12-panel'),progress=node('p','Đang đọc H12…'),stop=node('button','Đóng');
+ stop.type='button';stop.onclick=closeH12;host.hidden=false;host.replaceChildren(progress,stop);host.scrollIntoView({block:'start'});
+ const live=()=>epoch===h12Epoch&&g===generation&&!!password;
+ const days=archiveDays.filter(d=>d<t.day),pool=[],errors=[],partial=[];
+ if(t.audit.some(Boolean)){
+  for(const [i,d] of days.entries()){
+   if(!live())return;
+   progress.textContent='Đọc H12 · '+iso(d)+' · '+(i+1)+'/'+days.length;
+   try{
+    if(!simCache.has(d)){
+     const obj=await decrypt(d,pw);if(!live())return;
+     const parsed=parseReport(obj['']);
+     simCache.set(d,{rows:rowsFor(d,parsed),coverage:parsed.coverage});
+    }
+    const p=simCache.get(d);
+    if(p.coverage!=='All Matches')partial.push(iso(d));
+    pool.push(...p.rows);
+   }catch(e){if(!live())return;errors.push(iso(d))}
+  }
+ }
+ if(!live())return;
+ const issue=errors.length?' Không tải được '+errors.join(', ')+'.':'';
+ const scope=partial.length?' Báo cáo thiếu All Matches ở '+partial.join(', ')+'.':'';
+ const info='Đã đọc '+(days.length-errors.length)+'/'+days.length+' ngày OVER trước ngày gốc.'+scope+issue;
+ const pinBoth=async r=>{
+  if(!live())return;
+  if(pins.size+[t,r].filter(x=>!pins.has(x.key)).length>3){progress.textContent='Đã đủ chỗ ghim. Bỏ bớt trận rồi thử lại.';progress.className='ha-notice';host.prepend(progress);host.scrollIntoView({block:'start'});return}
+  await pinPair(t,r);
+  if(live()&&pins.has(t.key)&&pins.has(r.key)){closeH12();$('cmp-pins').scrollIntoView({block:'start'})}
+ };
+ h12View(host,t,pool,{info,profile:r=>pin(r,true),pair:pinBoth,close:closeH12});
+}
+
+/* vx169:js */
+/* Pre-kickoff snapshots only. Chase array: day, H/A, signed AH, opp, HT for/against, FT for/against,
+   H2 corners for/against, T, K, longest T, own corner minutes in longest segment (null if not aligned),
+   goal flag, match ID, observed red, A. Form array: day, H/A, AH, GD, for/against H2 corners, goal flag, opp, HT GD, red. */
+const Vectors=(()=>{
+const day=d=>Date.parse(d)/86400000, role=Math.sign, clip=(x,l=0,h=1)=>Math.min(h,Math.max(l,x)),
+ mean=a=>a.length?a.reduce((s,n)=>s+n,0)/a.length:null, sum=a=>a.reduce((s,n)=>s+n,0),
+ avg=(a,f)=>mean(a.map(f)), scaled=(x,d)=>x==null?null:x/d, ppg=s=>avg([...(s||"")],c=>c==='W'?3:c==='D'?1:0),
+ trend=a=>a.length>=6?avg(a.slice(0,3),x=>x)-avg(a.slice(3,6),x=>x):null
+const groups=['Chuỗi chase','Độ khó & độ bền','Phong độ & sân','Đối thủ & AH','Điểm & tỷ lệ','Bàn muộn']
+const weights=[.25,.25,.20,.15,.10,.05]
+function late(code){return code==null?null:/^[EW]/.test(code)?1:/^[ew]/.test(code)?.45:/^R/.test(code)?.2:0}
+function bins(mins){return mins==null?null:new Set(mins.map(b=>b<=60?0:b<=75?1:2)).size}
+function self(r,h=r.h){
+ const today=day(r.d),refs=r.q.map((q,i)=>{
+   const age=today-day(q[0]),same=q[1]===r.v,delta=h-q[2],sameRole=role(h)===role(q[2]),span=q[12],n=bins(q[13])
+   const match=delta<=.25&&sameRole, inside=match&&age>0&&age<=120
+   const long=span>=30,clean=q[16]===false,known=q[13]!=null, stable=long&&clean&&known&&q[13].length>=3&&n>=2
+   const w=inside?Math.pow(.5,age/45)*(same?1:.7)*(delta>0?.5:1)*Math.min(1,q[10]/30):0
+   return {q,age,same,delta,sameRole,match,inside,long,stable,clean,known,n,w,i}
+ })
+ const pool=refs.filter(a=>a.inside),durable=pool.filter(x=>x.long&&x.clean&&x.known),win=durable.filter(x=>x.stable)
+ const anchor=win.some(x=>x.same&&x.delta<=0),need=h>0?3:2
+ const confirmed=durable.length>=need&&win.length>=2&&win.length>=durable.length*.6&&anchor
+ const status=!pool.length?'Thiếu mốc AH':!pool.some(x=>x.known)?'Thiếu phút góc':durable.length<need?'Ít mẫu dài':confirmed?'Có lặp lại':'Chưa ổn định'
+ const K=sum(pool.map(x=>x.q[11])),T=sum(pool.map(x=>x.q[10])),W=sum(pool.map(x=>x.w))
+ const wm=f=>W?sum(pool.map(a=>f(a)*a.w))/W:null
+ const same=pool.filter(a=>a.same),base=pool.filter(a=>a.delta<=0)
+ const features=[clip(pool.length/5),clip(same.length/4),clip(base.length/4),r.timing?clip(durable.length/4):null,r.timing?clip(win.length/3):null,r.timing?+anchor:null,clip(W/2),
+  wm(x=>x.q[17]/70),wm(x=>Math.min(x.q[11],6)/6),pool.some(x=>x.q[12]==null)?null:wm(x=>Math.min(x.q[12],45)/45),wm(x=>+(x.q[11]===0)),
+  wm(x=>clip(-x.delta/1.5)),pool.length?clip(pool[0].age/90):null,avg(durable,x=>+x.stable),
+  avg(durable,x=>+!!(x.q[11]>=3)),avg(same,x=>Math.min(6,x.q[11])/6)]
+ return {refs,pool,same,base,durable,win,confirmed,anchor,status,need,T,K,W,features}
+}
+function seqrow(ref){
+ if(!ref)return Array(12).fill(null)
+ const {q,delta,age,same,n}=ref
+ return [+same,role(q[2])/2,clip(delta/2,-1,1),clip(age/120),role(q[4]-q[5])/2,
+  +(q[6]>q[4]),clip(q[8]/6),clip((q[8]-q[9])/8,-.5,.5),q[10]/45,clip(q[11]/6),scaled(q[12],45),scaled(n,3)]
+}
+function form(s,a,h){
+ const xs=a.map(x=>x[4]),ys=a.map(x=>x[5])
+ return [scaled(ppg(s),3),scaled(trend([...s].map(x=>x==='W'?3:x==='D'?1:0)),6),scaled(mean(xs),5),scaled(mean(ys),5),scaled(trend(xs),7),scaled(avg(a,x=>h-x[2]),2),
+  ...Array.from({length:6},(_,i)=>s[i]?(s[i]==='W'?1:s[i]==='D'?.333:0):null),
+  ...Array.from({length:6},(_,i)=>xs[i]==null?null:clip(xs[i]/6))]
+}
+function vector(r,h=r.h){
+ const u=self(r,h),q=r.q,latest=r.f[0],x=q.slice(0,6),prior=q.slice(6,12)
+ const rates=qs=>[avg(qs,v=>+(v[8]>=4)),avg(qs,v=>+(v[8]+v[9]>=6))]
+ const scores=[r.am[2]/70,r.am[3]/70,...rates(x),...rates(q),prior.length>=3?(r.am[2]-avg(prior,z=>z[17]))/70:null]
+ const opp=[h/1.25,h/1.25,scaled(ppg(r.pp[2]),3),scaled(ppg(r.pp[3]),3)]
+ for(const a of [r.op,r.ov]){
+  const lead=a.filter(z=>z[8]>0)
+  opp.push(scaled(avg(a,z=>z[4]),5),scaled(avg(a,z=>z[5]),5),scaled(avg(a,z=>-h-z[2]),2),
+   scaled(avg(lead,z=>z[5]),5),a.length?lead.length/6:null)
+ }
+ const boost=[late(latest?.[6]),late(latest?.[6]),late(q[0][14]),latest?clip((day(r.d)-day(latest[0]))/30):null,
+  latest?+(latest[0]===q[0][0]):null]
+ const lateRef=r.f.find(z=>/^[EW]/.test(z[6]||''))
+ boost.push(lateRef?Math.pow(.5,(day(r.d)-day(lateRef[0]))/15):r.f.length?0:null)
+ const mats=[Array.from({length:12},(_,i)=>seqrow(u.refs[i])).flat(),u.features,
+   [...form(r.pp[0],r.f,h),...form(r.pp[1],r.fv,h)],opp,scores,boost]
+ const groupsV=mats.map(a=>Float64Array.from(a,x=>x==null?NaN:x))
+ return {r,h,v:groupsV,base:[h/1.25,...scores.slice(0,6)]}
+}
+const seqw=Array.from({length:12},(_,i)=>Math.pow(.8,i))
+function gap(a,b,seq=false){
+ let v=0,n=0
+ for(let i=0;i<a.length;i++){
+   let w=seq?seqw[Math.floor(i/12)]:1,d=Math.abs(a[i]-b[i])
+   if(!Number.isFinite(d))d=.5
+   n+=w;v+=w*Math.min(1,d)
+ }
+ return v/n
+}
+function parts(a,b){
+ return a.v.map((xs,j)=>{
+  let d=gap(xs,b.v[j],j===0)
+  if(j===3)d=.9*d+.10*Number(a.r.g!==b.r.g)
+  return d
+ })
+}
+const dist=p=>sum(p.map((d,i)=>d*weights[i]))
+function eligible(a,b,tol=.25){
+ const x=a.r,y=b.r
+ return y.d<x.d&&y.i!==x.i&&x.v===y.v&&role(a.h)===role(b.h)&&Math.abs(a.h-b.h)<=tol
+  &&y.id!==x.id&&y.oid!==x.id&&y.id!==x.oid&&y.oid!==x.oid
+  &&(!x.names||!y.names||!x.names.some(name=>name&&y.names.includes(name)))
+}
+function ranking(a,db,{tol=.25,watch=false,league=false,only=()=>true}={}){
+ let list=[]
+ for(const b of db){
+  if(!eligible(a,b,tol)||watch&&!b.r.sel||league&&a.r.g!==b.r.g||!only(b))continue
+  const p=parts(a,b)
+  list.push({r:b.r,p,d:dist(p),base:gap(a.base,b.base)})
+ }
+ return list.sort(order('d'))
+}
+function order(key){return (a,b)=>a[key]-b[key]||b.r.d.localeCompare(a.r.d)||a.r.i.localeCompare(b.r.i)}
+function unique(list,k,key='d'){
+ const used=new Set(),rows=[]
+ for(const m of (key==='d'?list:[...list].sort(order(key)))){
+  if(used.has(m.r.id)||m.r.names&&used.has('name:'+m.r.names[0]))continue
+  rows.push(m);used.add(m.r.id);if(m.r.names)used.add("name:"+m.r.names[0])
+  if(rows.length===k)break
+ }
+ return rows
+}
+return {vector,self,ranking,unique,parts,dist,weights,groups,ppg,late,mean,sum,avg,day,role,bins}
+})()
+/* Bridge from 1.6.9 archive rows. A local pack is an optional supplement, never a source of fixtures. */
+const VectorArchive=(()=>{
+'use strict';
+const clean=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase().replace(/\s+/g,' ');
+const dateOK=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d;
+const key=(d,i,v)=>d+'|'+i+'|'+v;
+const number=x=>typeof x==='number'&&Number.isFinite(x);
+const nat=x=>Number.isSafeInteger(x)&&x>=0;
+const goalOK=z=>z==null||/^(?:-|[EWewRX](?:7[5-9]|8\d|90))$/.test(z);
+const role=x=>x==='home'?'H':x==='away'?'A':'';
+const forms=s=>typeof s==='string'&&/^[WDL]{0,6}$/.test(s)?s:'';
+const day=d=>d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6,8);
+function getForm(root){
+ const pane=[...root?.querySelectorAll('details')||[]].find(p=>p.querySelector('summary')?.textContent.trim()==='PPG6 audit');
+ return (pane?.querySelector('pre')?.textContent||'').split('\n').map(s=>s.match(/^(\d{4}-\d\d-\d\d) @([AH]) .*?\| ([WDL]) \| mid (\d+)/)).filter(Boolean).slice(0,6).map(m=>[m[1],m[3],m[4]]);
+}
+function legacy(a){
+ const k=a.k,t=a.m,score=70*(.8*Math.min(k/6,1)+.2*Math.min(45*k/(6*Math.max(30,t)),1));
+ return [a.d,a.v,a.ah,a.opp,a.ht,a.ha,a.ft,a.fa,a.c,a.o,t,k,null,null,null,null,null,score,null]
+}
+function validFT(a,d,mid){
+ return Array.isArray(a)&&a.length<=6&&a.every((z,i)=>Array.isArray(z)&&dateOK(z[0])&&z[0]<d&&(!i||a[i-1][0]>=z[0])&&['A','H'].includes(z[1])&&number(z[2])&&Number.isInteger(z[3])&&nat(z[4])&&nat(z[5])&&goalOK(z[6])&&typeof z[7]==='string'&&Number.isInteger(z[8])&&z[10]!==mid)
+}
+function agrees(v,r,base){
+ if(!v||v.v!==1||v.d!==day(r.day)||v.i!==String(r.id)||v.side!==role(r.side)||v.h!==r.ah||clean(v.t)!==clean(r.team)||clean(v.o)!==clean(r.opponent))return false;
+ if(!Array.isArray(v.q)||v.q.length!==base.length||!['f','fv','op','ov'].every(k=>validFT(v[k],v.d,v.i)))return false;
+ if(!Array.isArray(v.pp)||v.pp.length!==4||!v.pp.every(x=>typeof x==='string'&&forms(x)===x))return false;
+ return v.q.every((q,i)=>{
+  if(!Array.isArray(q)||!base[i].slice(0,12).every((x,j)=>j===3?clean(q[j])===clean(x):q[j]===x))return false;
+  if(!nat(q[12])||!q[12]||q[12]>q[10]||q[15]===v.i||!goalOK(q[14])||!number(q[17])||q[17]<0||q[17]>70)return false;
+  return q[13]==null||(Array.isArray(q[13])&&q[13].length<=q[11]&&q[13].every(b=>nat(b)&&b>=46&&b<=90))
+ })
+}
+function unpack(obj){
+ if(obj?.schema!=='over169-vx1'||!Array.isArray(obj.data)||!Array.isArray(obj.blocked)||!Array.isArray(obj.duplicate))throw Error('Sai định dạng H12.');
+ const map=new Map(),skip=new Set(),dups=new Set(obj.duplicate);
+ for(const x of obj.blocked){if(!Array.isArray(x)||x.length!==3)throw Error('Sai ngày dữ liệu.');skip.add(key(...x))}
+ for(const x of obj.data){
+  if(!dateOK(x?.d)||!/^\d+$/.test(x.i)||!['A','H'].includes(x.side)||!Array.isArray(x.q)||x.q.length>12)throw Error('Hồ sơ H12 không hợp lệ.');
+  const k=key(x.d,x.i,x.side);if(map.has(k)||dups.has(x.i)||skip.has(k))throw Error('Trùng hồ sơ H12.');
+  map.set(k,x)
+ }
+ if(!map.size)throw Error('Gói trống.');
+ return {map,skip,dups}
+}
+async function readFile(file){
+ if(!file||file.size>64*1024*1024)throw Error('Dùng gói .vector.json.gz tối đa 64 MB.');
+ if(typeof DecompressionStream==='undefined')throw Error('Mở bằng Chrome hoặc Edge mới để đọc tệp nén.');
+ const reader=file.stream().pipeThrough(new DecompressionStream('gzip')).getReader();
+ const chunks=[];let size=0;
+ try{while(true){const {value,done}=await reader.read();if(done)break;size+=value.length;
+  if(size>256*1024*1024)throw Error('Gói quá lớn. Hãy chia theo thời gian.');chunks.push(value)}
+ }finally{await reader.cancel().catch(()=>{})}
+ return unpack(JSON.parse(await new Blob(chunks).text()))
+}
+function prepare(r,ctx){
+ const d=day(r.day),v=role(r.side),i=String(r.id),k=key(d,i,v),aux=ctx.pack;
+ if(!v||!dateOK(d)||!number(r.ah)||!r.team||!r.opponent||r.vx?.skip||!r.audit||r.audit.length<3||r.audit.some((z,n)=>!z||z.d>=d||(n&&z.d>r.audit[n-1].d)))return null;
+ if(ctx.duplicate.has(i)||aux?.dups.has(i)||aux?.skip.has(k))return null;
+ const checks=r.vx?.checks;
+ if(Array.isArray(checks)&&checks.some(pair=>{
+   if(!Array.isArray(pair))return true;
+   const [id,dd]=pair,known=ctx.days.get(id);
+   return !dateOK(dd)||dd>=d||id===i||(known&&known<d&&known!==dd)
+ }))return null;
+ const base=r.audit.map(legacy),fromPack=aux?.map.get(k);
+ const built=agrees(r.vx,r,base)?r.vx:null;
+ const local=agrees(fromPack,r,base)?fromPack:null;
+ const a=built?.f.length&&built?.op.length?built:local||built;
+ const q=a?.q||base;
+ const names=[clean(r.team),clean(r.opponent)];
+ const archived=(r.vForm||[]).filter(z=>z[0]<d&&z[2]!==i).map(z=>z[1]).join('');
+ const vs=(r.vOpp||[]).filter(z=>z[0]<d&&z[2]!==i).map(z=>z[1]).join('');
+ const src=a===local&&a?'Gói cục bộ':a?.f.length?'Báo cáo mới':'H12 rút gọn';
+ const mean=n=>Vectors.mean(q.slice(0,n).map(x=>x[17]));
+ const result={d,i,v,t:r.team,o:r.opponent,h:r.ah,g:r.league,sel:!!r.selected,
+  id:a?.id||'name:'+names[0],oid:a?.oid||'name:'+names[1],names,src,
+  q,am:[r.h6,r.h12,number(r.a6)?r.a6:mean(6),number(r.a12)?r.a12:mean(12)],
+  f:a?.f||[],fv:a?.fv||[],op:a?.op||[],ov:a?.ov||[],
+  pp:a?.pp||[forms(archived),'',forms(vs),''],timing:q.filter(x=>x[13]!=null).length,
+  row:r, mismatch:!!(fromPack&&!local),partial:!(a?.f.length&&a?.op.length&&q.some(x=>x[13]!=null))};
+ return result
+}
+function index(rows,pack=null){
+ const days=new Map(),duplicate=new Set(),unique=new Map();
+ for(const r of rows){
+  const k=String(r.id),d=day(r.day);
+  if(days.has(k)&&days.get(k)!==d)duplicate.add(k);
+  days.set(k,d);
+  if(!unique.has(r.key))unique.set(r.key,r)
+ }
+ const ctx={days,duplicate,pack},byKey=new Map(),db=[];
+ let partial=0,mismatch=0;
+ for(const r of unique.values()){
+  const snap=prepare(r,ctx);
+  if(!snap)continue;
+  const vec=Vectors.vector(snap);db.push(vec);byKey.set(r.key,vec);
+  partial+=+snap.partial;mismatch+=+snap.mismatch
+ }
+ return {db,byKey,ctx,partial,mismatch,skipped:rows.length-db.length,total:rows.length}
+}
+return {index,prepare,readFile,unpack,getForm,role,clean}
+})()
+/* Vector H12 · compare-only. Never mount decrypted report markup here. */
+const VectorPanel=(()=>{
+'use strict';
+const M=Vectors,A=VectorArchive;
+let revision=0,localPack=null,cache=null;
+function close(clear=false){
+ revision++;
+ if(clear){localPack=null;cache=null}
+ const host=$('vx-panel');host.hidden=true;host.replaceChildren()
+}
+const E=(tag,text,cls)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text!=null)a.textContent=text;return a};
+const div=c=>E('div',null,c),sml=t=>E('small',t),muted=t=>E('p',t,'vx-muted'),tag=(t,c='')=>E('span',t,'vx-tag '+c);
+function button(t,click,cls=''){const b=E('button',t,cls);b.type='button';b.onclick=click;return b}
+function select(id,text,opts,parent){
+ const lab=E('label',text+' '),x=E('select');x.id='vx-'+id;
+ for(const [k,v] of opts)x.add(new Option(v,k));
+ lab.append(x);parent.append(lab);return x
+}
+function checkbox(id,text,checked,parent){
+ const lab=E('label',null,'vx-check'),x=E('input');x.type='checkbox';x.id='vx-'+id;x.checked=checked;
+ lab.append(x,text);parent.append(lab);return x
+}
+const fixed=(n,k=2)=>Number.isFinite(n)?Number(n).toFixed(k):'—';
+const ah=n=>Number.isFinite(n)?(n>0?'+':'')+n.toFixed(2):'—';
+const short=d=>d.slice(8)+'/'+d.slice(5,7);
+const role=h=>h<0?'Cửa trên':h>0?'Cửa dưới':'Đồng banh';
+function fixture(r){
+ const a=E(r.row.matchLink?'a':'span',null,'vx-fixture'),t=E('strong',r.t);
+ if(r.row.matchLink){a.href=r.row.matchLink;a.target='_blank';a.rel='noopener noreferrer'}
+ if(r.v==='H')a.append(t,' – ',r.o);else a.append(r.o,' – ',t);
+ if(r.row.matchLink)a.append(' ↗');return a
+}
+function goal(z){
+ if(!z)return 'Thiếu timeline';
+ if(z==='-')return 'Không ghi bàn muộn';
+ return ({E:'Gỡ',W:'Vượt lên',e:'Gỡ rồi thua',w:'Mất lợi thế',R:'Rút ngắn',X:'Ngoài chase'})[z[0]]+' '+z.slice(1)+'′'
+}
+function form(s){
+ const a=E('span',null,'vx-form');if(!s)return E('span','—');
+ for(const z of s)a.append(E('span',z,'vx-'+z));return a
+}
+function table(labels){
+ const box=div('vx-scroll'),t=E('table'),h=t.createTHead().insertRow(),b=t.createTBody();box.append(t);
+ for(const l of labels)h.append(E('th',l));
+ return {box,add(vals,c=''){const row=b.insertRow();row.className=c;
+ for(const value of vals){const cell=row.insertCell();for(const el of [].concat(value))cell.append(el==null?'—':el)}return row}}
+}
+function audit(u,only){
+ const refs=only?u.pool:u.refs;
+ if(!refs.length)return muted('Không có mốc đạt quy tắc. Bỏ chọn “Chỉ mốc phù hợp” để xem toàn bộ H12.');
+ const tab=table(['Ngày','Sân · AH','Đối thủ','HT → FT','Góc H2','Góc / chase','46–60′','61–75′','76–90+′','Bàn từ 75′','Đối chiếu']);
+ for(const x of refs){
+  const q=x.q;
+  const why=!x.sameRole?'Khác vai trò':x.delta>.25?'Khó hơn '+ah(x.delta):x.age>120?'Quá 120 ngày':q[16]?'Có thẻ đỏ':!x.known?'Thiếu mốc phút':!x.long?'Đoạn ngắn':x.stable?'Góc phân bố':q[11]<3?'Ít góc':'Góc tập trung';
+  const bands=[46,61,76].map(from=>{
+   if(!x.known)return E('span','—','vx-na');
+   const ms=q[13].filter(n=>n>=from&&n<=from+14);
+   const item=E('span',ms.length?ms.join(' · '):'0',ms.length?'vx-min':'vx-na');
+   item.title='Phút góc riêng trong đoạn dài nhất ('+q[12]+' phút)';return item
+  });
+  const result=tag(why,x.inside?(x.stable?'good':'warn'):'');result.title=x.inside?'Trọng số '+fixed(x.w,3):'Ngoài nhóm bằng chứng chính';
+  tab.add([[q[0],sml(x.age+' ngày')],q[1]+' '+ah(q[2]),q[3],q[4]+'–'+q[5]+' → '+q[6]+'–'+q[7],q[8]+'–'+q[9],
+   [E('b',q[11]+' / '+q[10]+'′'),q[12]&&q[12]!==q[10]?sml('Dài nhất '+q[12]+'′'):''],...bands,goal(q[14]),result],x.inside?'vx-in':'')
+ }
+ return tab.box
+}
+function formPanel(r,other){
+ const name=other?r.o:r.t,z=other?r.op:r.f,p=other?r.ov:r.fv,j=other?2:0;
+ const panel=div('vx-formbox'),ven=(r.v==='A')!==other?'sân khách':'sân nhà';
+ panel.append(E('strong',name));
+ for(const [i,t,a] of [[j,'Chung',z],[j+1,ven,p]]){
+  const row=div('vx-formrow');row.append(E('span',t),form(r.pp[i]),E('b',fixed(M.ppg(r.pp[i]))),sml('Góc H2　'+(a.length?a.map(x=>x[4]).join(' · '):'—')));panel.append(row)
+ }
+ if(other){
+  const lead=p.filter(x=>x[8]>0);
+  panel.append(sml(lead.length?'Nhường '+fixed(M.avg(lead,x=>x[5]))+' góc H2/trận khi dẫn HT ở '+ven+' ('+lead.length+' trận).':'Chưa có mẫu dẫn HT cùng sân.'))
+ }else{
+  const a=r.f[0];panel.append(sml('FT gần nhất có timeline · '+(a?short(a[0])+' '+a[7]+' · '+goal(a[6]):'—')),
+   sml('Chase gần nhất · '+short(r.q[0][0])+' '+r.q[0][3]+' · '+goal(r.q[0][14])))
+ }
+ return panel
+}
+function formsRow(r){
+ const b=div('vx-forms');b.append(formPanel(r,false),formPanel(r,true));return b
+}
+function summary(r,u){
+ const a=r.q.slice(0,6),b=r.q.slice(6),pace=z=>z.length?fixed(M.sum(z.map(y=>y[11]))*45/M.sum(z.map(y=>y[10]))):'—';
+ const bar=div('vx-stats');
+ const data=[['A6 / A12',fixed(r.am[2])+' / '+fixed(r.am[3]),'Adjusted · thang 70'],['Góc chase / 45′',pace(a)+' / '+pace(b),a.length+' gần nhất · '+b.length+' trước đó'],
+ ['Đúng độ khó',u.pool.length+' / '+r.q.length,u.T?u.K+' góc trong '+u.T+' phút · '+u.same.length+' cùng sân':'Chưa có phút phù hợp'],[u.status,u.durable.length?u.win.length+' / '+u.durable.length:'—','Phân bố / trận dài · cần ≥'+u.need+' trận dài']];
+ for(const [label,value,info] of data){const box=div('vx-stat');box.append(sml(label),E('b',value),sml(info));bar.append(box)}
+ return bar
+}
+function rules(){
+ const el=E('details',null,'vx-help');
+ el.append(E('summary','Cách đọc Vector H12 và dữ liệu cũ'),
+ muted('So trong 120 ngày, cùng vai trò AH và chỉ chấp nhận trận sắp tới khó hơn mốc tối đa 0,25. Trọng số giảm một nửa mỗi 45 ngày, nhân 0,7 khi khác sân, 0,5 khi trận sắp tới khó hơn và min(1, phút chase / 30). Cả mốc 0 góc cũng được giữ.'),
+ muted('Đoạn liên tục dài nhất phải từ 30 phút, khớp sự kiện và không thấy thẻ đỏ. Có phân bố nếu đạt ≥3 góc trên ít nhất hai khoảng 15 phút. Để xác nhận lặp lại cần ≥3 trận dài cho cửa dưới, ≥2 cho nhóm khác, ít nhất 2 trận và ≥60% phân bố, gồm một trận cùng sân với AH lịch sử bằng hoặc khó hơn.'),
+ muted('Chỉ tính đầy đủ bàn gỡ hoặc bàn vượt lên từ thế hòa khi cần thắng từ phút 75 và giữ được kết quả. Phân biệt trận FT và lần chase gần nhất. PPG là điểm trung bình mỗi trận. W/D/L là thắng/hòa/thua, trận mới nhất bên trái.'),
+ muted('Mỗi hồ sơ có 223 đặc trưng thuộc sáu nhóm. Trọng số H12 giảm 20% sau mỗi vị trí. Điểm tương đồng bằng 100 × (1 − khoảng cách). Đây là trọng số thử nghiệm. Báo cáo thiếu dữ liệu bị tính khoảng cách trung tính 0,5 ở chiều đó.'),
+ muted('Nạp gói .vector.json.gz nếu ngày cũ thiếu phút. Chỉ bổ sung khi khớp ngày, ID, đội, sân, AH và chuỗi audit. Tệp được đọc trong bộ nhớ của tab, xóa khi khóa hoặc tải lại. Gói không thêm trận vào danh sách.'))
+ return el
+}
+async function start(target){
+ if(!password)return;
+ close();closeH12();simEpoch++;simTarget=null;$('sim-panel').hidden=true;$('sim-results').replaceChildren();
+ const epoch=revision,g=generation,pw=password,live=()=>epoch===revision&&g===generation&&!!password;
+ const host=$('vx-panel'),header=div('vx-head'),control=div('vx-flex'),title=div('vx-title'),status=muted('Đang mở lịch sử trước trận…'),content=div('vx-body'),file=E('input');
+ const focus=document.activeElement;
+ function dismiss(){close();if(focus?.isConnected)focus.focus({preventScroll:true})}
+ const imported=button('Nạp gói cũ',()=>file.click()),remove=button('Bỏ gói',()=>{localPack=null;cache=null;start(target)});
+ file.type='file';file.accept='.gz,application/gzip';file.hidden=true;file.id='vx-file';
+ remove.hidden=!localPack;imported.title='Chọn tệp .vector.json.gz trên máy';
+ file.onchange=async()=>{
+  if(!file.files[0])return;
+  imported.disabled=true;imported.textContent='Đang đọc…';
+  try{const data=await A.readFile(file.files[0]);if(!live())return;localPack=data;cache=null;start(target)}
+  catch(e){if(live()){status.textContent='Không đọc được gói. '+e.message;file.value='';imported.disabled=false;imported.textContent='Nạp gói cũ'}}
+ };
+ control.append(file,imported,remove,button('Đóng',dismiss,'vx-exit'));
+ title.append(E('span','VECTOR H12','vx-label'),E('b',target.team+' · '+iso(target.day)));
+ header.append(title,control);status.setAttribute('role','status');host.replaceChildren(header,status,content);host.hidden=false;
+ const toolbar=document.querySelector('body>header');
+ const offset=toolbar&&getComputedStyle(toolbar).position==='sticky'?toolbar.offsetHeight:0;
+ host.style.setProperty('--vx-offset',(offset+12)+'px');
+ const all=archiveDays.filter(d=>d<target.day),fail=[],legacy=[];
+ let ix=cache?.day===target.day?cache.index:null;
+ if(!ix){
+  const preview=A.prepare(target,{pack:localPack,days:new Map(),duplicate:new Set()});
+  if(preview){
+   const head=div('vx-section'),su=M.self(preview);
+   head.append(fixture(preview),summary(preview,su),formsRow(preview));
+   content.append(head,E('h3','H12 tạm tính · đang kiểm tra ngày và tìm trận tương tự'),audit(su,true))
+  }
+  host.scrollIntoView({block:'start'});
+  let next=0,done=0;
+  async function loadDay(){
+   while(next<all.length&&live()){
+    const d=all[next++];
+    try{
+     if(!simCache.has(d)){
+      const doc=await decrypt(d,pw);if(!live())return;
+      const parsed=parseReport(doc['']);simCache.set(d,{rows:rowsFor(d,parsed),coverage:parsed.coverage})
+     }
+     if(simCache.get(d).coverage!=='All Matches')legacy.push(d)
+    }catch{if(live())fail.push(d)}
+    if(live())status.textContent='Đang đọc OVER · '+(++done)+' / '+all.length+' ngày trước trận…'
+   }
+  }
+  await Promise.all([loadDay(),loadDay()]);if(!live())return;
+  const rows=all.flatMap(d=>simCache.get(d)?.rows||[]);
+  ix=A.index(rows,localPack);
+  if(!fail.length)cache={day:target.day,index:ix,legacy}
+ }else legacy.push(...cache.legacy);
+ if(!live())return;
+ const align=content.childElementCount===0;
+ content.replaceChildren();
+ const t=A.prepare(target,ix.ctx);
+ const coverage=['Đã đọc '+(all.length-fail.length)+'/'+all.length+' ngày OVER trước trận',ix.db.length+' hồ sơ',ix.partial+' rút gọn',ix.skipped+' bỏ qua'];
+ if(localPack)coverage.push('Gói cục bộ đang bật');
+ if(ix.mismatch)coverage.push(ix.mismatch+' mốc không khớp gói');
+ if(legacy.length)coverage.push(legacy.length+' ngày thiếu All Matches');
+ if(fail.length){coverage.push('Lỗi tải '+fail.map(iso).join(', '));control.prepend(button('Thử lại',()=>start(target)))}
+ status.textContent=coverage.join(' · ');
+ if(!t){content.append(muted('Chưa thể so sánh. Cần AH, ít nhất 3 trận chase hợp lệ và không xung đột ngày. Mở Profile để kiểm tra.'),button('Profile',()=>pin(target,true)));host.scrollIntoView({block:'start'});return}
+ const main=div('vx-section'),titlebar=div('vx-head'),ahbar=div('vx-flex'),caption=div('vx-caption'),cards=div(''),refs=div(''),refhead=div('vx-head'),refinfo=muted(''),tools=div('vx-filters'),output=div(''),detail=div('vx-detail'),hdr=div('vx-head');
+ const opts=Array.from({length:17},(_,j)=>{const n=t.h+(j-8)/4;return [String(n),ah(n)+(j===8?' · lịch':'')]});
+ const hc=select('ah','AH đội',opts,ahbar);hc.value=String(t.h);
+ caption.append(fixture(t),sml(t.d+' · '+t.g+' · '+(t.v==='H'?'HOME':'AWAY')+' · '+t.src+' · '+t.timing+'/'+t.q.length+' trận khớp phút'));
+ titlebar.append(caption,ahbar);main.append(titlebar,cards,formsRow(t));
+ if(t.partial||t.mismatch)main.append(muted(t.mismatch?'Gói không khớp mốc gốc. Dùng dữ liệu trên báo cáo.':'Thiếu một phần dữ liệu sự kiện. Nạp gói cũ để bổ sung nếu có. Dấu — biểu thị chưa biết.'));
+ refhead.append(E('h3','01　Mốc tham chiếu trong H12'));
+ const fit=checkbox('fit','Chỉ mốc phù hợp',true,refhead);
+ hdr.append(E('h3','02　Trận tương tự trong lịch sử'));
+ const membership=select('scope','Kho',[['selected','Qua bộ lọc OVER'],['all','Tất cả hồ sơ']],tools);
+ const late=select('late','Bàn muộn',[['all','Không khóa'],['same','Khớp lần chase gần nhất'],['both','Khớp cả lần chase và FT'],['boost','FT mới nhất có gỡ / vượt lên']],tools);
+ const exact=checkbox('exact','Trùng AH',false,tools),league=checkbox('league','Cùng giải',false,tools),solid=checkbox('stable','Có lặp lại',false,tools),full=checkbox('full','Có timeline',false,tools);
+ const msg=muted('');
+ hdr.append(button('Đặt lại',()=>{membership.value='selected';late.value='all';hc.value=String(t.h);fit.checked=true;for(const x of [exact,league,solid,full])x.checked=false;render()}));
+ content.append(main,refhead,refinfo,refs,hdr,tools,msg,output,detail,rules());
+ let selected=0,top=[],lines=[],h=t.h;
+ function view(i,scroll){
+  const item=top[i];if(!item)return;
+  selected=i;lines.forEach((tr,j)=>tr.classList.toggle('vx-picked',i===j));
+  const other=item.r,u=M.self(other),heading=div('vx-head'),actions=div('vx-flex'),bars=div('vx-bars'),note=muted('');
+  heading.append(E('h3',t.t+' ↔ '+other.t),actions);
+  const pair=button('Ghim cặp',async()=>{
+   if(!live())return;
+   if(pins.size+[target,other.row].filter(x=>!pins.has(x.key)).length>3){note.textContent='Chỉ ghim được 3 hồ sơ. Hãy bỏ bớt ghim trước.';return}
+   pair.disabled=true;
+   try{await pinPair(target,other.row);if(live()&&pins.has(target.key)&&pins.has(other.row.key)){close();$('cmp-pins').scrollIntoView({block:'start'})}}
+   finally{pair.disabled=false}
+  });
+  actions.append(button('Profile',()=>pin(other.row,true)),pair,button('Dùng làm mốc',()=>start(other.row)));
+  item.p.forEach((gap,j)=>{
+    const col=div(''),label=div('vx-between'),bar=div('vx-track'),fill=div('vx-fill');
+    label.append(E('span',M.groups[j]+' · '+Math.round(M.weights[j]*100)+'%'),E('b',fixed((1-gap)*100,0)));
+    fill.style.width=((1-gap)*100)+'%';bar.append(fill);col.append(label,bar);bars.append(col)
+  });
+  detail.replaceChildren(heading,note,bars,muted('Trọng số ở bên trái · độ gần từng nhóm ở bên phải. '+other.src+' · '+other.timing+'/'+other.q.length+' trận khớp phút.'),formsRow(other),summary(other,u),audit(u,fit.checked));
+  if(scroll)detail.scrollIntoView({block:'nearest'})
+ }
+ function rank(){
+  const z=M.vector(t,h);
+  const matches=M.ranking(z,ix.db,{watch:membership.value==='selected',tol:exact.checked?0:.25,league:league.checked,only:x=>{
+    const r=x.r;
+    if(full.checked&&r.partial||solid.checked&&!M.self(r).confirmed)return false;
+    if(late.value==='boost')return M.late(r.f[0]?.[6])===1;
+    if(late.value==='all')return true;
+    const eq=(x,y)=>x!=null&&y!=null&&x[0]===y[0];
+    return eq(t.q[0][14],r.q[0][14])&&(late.value!=='both'||eq(t.f[0]?.[6],r.f[0]?.[6]))
+  }});
+  top=M.unique(matches,10);detail.replaceChildren();output.replaceChildren();lines=[];
+  msg.textContent=matches.length+' hồ sơ cùng sân và vai trò · AH '+(exact.checked?'trùng':'±0,25')+' · hiển thị '+top.length+' đội khác nhau. Điểm đo độ tương đồng, không dự báo tỷ lệ thắng.';
+  if(!top.length){output.append(muted(late.value!=='all'&&late.value!=='boost'&&(!t.q[0][14]||late.value==='both'&&!t.f[0]?.[6])?'Trận gốc thiếu timeline cho bộ lọc bàn muộn. Hãy nạp gói cũ hoặc bỏ khóa.':'Không có trận đạt các điều kiện này. Thử mở rộng kho hoặc bỏ bớt khóa.'));return}
+  const tab=table(['Độ gần /100','Ngày · trận','AH','Form FT','A6 / A12','Góc / phút phù hợp','Chase gần nhất','Độ ổn định','']);
+  for(const [i,item] of top.entries()){
+    const r=item.r,u=M.self(r),q=r.q[0];
+    const line=tab.add([E('b',fixed(100*(1-item.d),1),'vx-score'),[fixture(r),sml(r.d+' · '+r.g+(r.partial?' · rút gọn':''))],ah(r.h),form(r.pp[0]),fixed(r.am[2],1)+' / '+fixed(r.am[3],1),u.T?u.K+' / '+u.T+'′':'—',[q[1]+' '+ah(q[2])+' · '+q[11]+'/'+q[10]+'′',sml(goal(q[14]))],tag(u.status,u.confirmed?'good':''),button('Chi tiết',()=>view(i,true))]);
+    lines.push(line)
+  }
+  output.append(tab.box);view(0,false)
+ }
+ function render(){
+  h=Number(hc.value);const u=M.self(t,h);
+  cards.replaceChildren(summary(t,u));
+  refinfo.textContent=(h!==t.h?'Mô phỏng · ':'')+role(h)+' · AH lịch sử ≥ '+ah(h-.25)+' cùng vai trò trong 120 ngày. Các mốc phút góc chỉ xét đoạn chase dài nhất của từng trận.';
+  refs.replaceChildren(audit(u,fit.checked));rank()
+ }
+ tools.onchange=rank;hc.onchange=render;
+ fit.onchange=()=>{refs.replaceChildren(audit(M.self(t,h),fit.checked));view(selected,false)};
+ render();if(align)host.scrollIntoView({block:'start'})
+}
+return {start,close}
+})()
+/* /vx169:js */
 function updateLeagues(){const names=[...new Set(archive.map(r=>String(r.league||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b));$('cmp-leagues').replaceChildren(...names.map(name=>{const o=document.createElement('option');o.value=name;return o}));$('cmp-league-count').textContent=names.length?names.length+' giải đã tải':'Tải archive để có gợi ý';}
-function rowsFor(day,p){return p.records.flatMap(r=>(r.sides?.length?r.sides:oldSides(r)).map(s=>({...s,day,id:String(r.id),fixture:r.name,league:r.league,time:r.time,coverage:p.coverage,key:day+':'+r.id+':'+s.side})));}
+function rowsFor(day,p){return p.records.flatMap(r=>(r.sides?.length?r.sides:oldSides(r)).map(s=>({...s,vOpp:r.sides?.find(x=>x.side!==s.side)?.vForm||[],audit:H12.validate(s.audit,day),day,id:String(r.id),fixture:r.name,league:r.league,time:r.time,coverage:p.coverage,key:day+':'+r.id+':'+s.side})));}
 function visibleRows(){const q=norm($('cmp-q').value),team=norm($('cmp-team').value),pat=norm($('cmp-pattern').value),l=norm($('cmp-league').value),mn=$('cmp-ahmin').value,mx=$('cmp-ahmax').value,v=$('cmp-venue').value,mem=$('cmp-member').value,gap=$('cmp-gap').value;return archive.filter(r=>norm([r.team,r.opponent,r.fixture,r.id].join(' ')).includes(q)&&norm(r.team).includes(team)&&norm((r.selection||'')+' '+(r.patterns||'')).includes(pat)&&norm(r.league).includes(l)&&(!mn||(r.ah!=null&&Number(r.ah)>=Number(mn)))&&(!mx||(r.ah!=null&&Number(r.ah)<=Number(mx)))&&(!v||r.side===v)&&(!mem||r.selected===(mem==='yes'))&&(!gap||tracking(r.day,r.id+':'+r.side)?.gap===gap));}
 function node(tag,text){const e=document.createElement(tag);if(text!=null)e.textContent=text;return e;}
 function drawCompare(){const rs=visibleRows(),pages=Math.max(1,Math.ceil(rs.length/50));page=Math.max(0,Math.min(page,pages-1));$('cmp-msg').textContent=rs.length+' / '+archive.length+' sides · tối đa 3 trận ghim để so sánh';const table=node('table'),thead=node('thead'),head=node('tr');for(const h of ['Date','Coverage','Team / Opponent','League','Venue','AH','A6','A12','Boost','Opp conceded H2','Own ≥4 H6','Total ≥6 H6','Pattern / selection','HT manual','Compare'])head.append(node('th',h));thead.append(head);table.append(thead);const tbody=node('tbody');for(const r of rs.slice(page*50,(page+1)*50)){const tr=node('tr'),track=tracking(r.day,r.id+':'+r.side);const ht=track?.gap===''||track?.gap==null?'—':track.gap==='0'?'Draw / lead':track.gap+' deficit';const rate=(v,n)=>v==null?'—':n?`${v}/${n}`:fmt(v);for(const v of [iso(r.day),r.coverage])tr.append(node('td',v));tr.append(matchCell(r));for(const v of [r.league,r.side,fmt(r.ah),fmt(r.a6),fmt(r.a12),fmt(r.boost),fmt(r.concession),rate(r.own4,r.n6),rate(r.total6,r.n6),(r.selection||'')+' '+(r.patterns||''),ht])tr.append(node('td',v));const td=node('td');td.append(caseActions(r,true));tr.append(td);tbody.append(tr)}table.append(tbody);$('cmp-results').replaceChildren(table);$('cmp-page').textContent=(page+1)+' / '+pages;$('cmp-prev').disabled=page===0;$('cmp-next').disabled=page+1>=pages;}
@@ -87,7 +915,7 @@ async function pin(r,profile=false){if(!profile&&pins.has(r.key)){pins.get(r.key
 // Descriptive nearest-neighbour comparison; separate from manual filters and all scanner gates.
 const simCache=new Map();let simTarget=null,simEpoch=0;
 function matchCell(r){const td=node('td'),label=r.team+' vs '+r.opponent;if(r.matchLink){const a=node('a',label);a.href=r.matchLink;a.target='_blank';a.rel='noopener noreferrer';a.className='cmp-match-link';a.title='TotalCorner match stats · tab mới';td.append(a);}else{const a=node('a',label);a.href='#compare';a.className='cmp-match-link';a.onclick=e=>{e.preventDefault();pin(r,true)};td.append(a);}return td;}
-function caseActions(r,similar){const d=node('div');d.className='cmp-actions';const open=node('button','Profile');open.onclick=()=>pin(r,true);const b=node('button',pins.has(r.key)?'Bỏ ghim':'Ghim');b.onclick=()=>{pin(r);b.textContent=pins.has(r.key)?'Bỏ ghim':'Ghim';};d.append(open,b);if(similar){const x=node('button','Similarity');x.title='Tìm case tương đồng trong toàn archive';x.onclick=()=>startSimilarity(r);d.append(x);}return d;}
+function caseActions(r,similar){const d=node('div');d.className='cmp-actions';const open=node('button','Profile');open.onclick=()=>pin(r,true);const b=node('button',pins.has(r.key)?'Bỏ ghim':'Ghim');b.onclick=()=>{pin(r);b.textContent=pins.has(r.key)?'Bỏ ghim':'Ghim';};d.append(open,b);if(similar){const x=node('button','Similarity');x.title='Tìm case tương đồng trong toàn archive';x.onclick=()=>startSimilarity(r);d.append(x);const audit=node('button','Chase H12');audit.type='button';audit.title='Đối chiếu diễn biến góc trong H12';audit.onclick=()=>startH12(r);d.append(audit);const vx=node('button','Vector H12');vx.className='vx-open';vx.type='button';vx.title='So sánh chuỗi chase, phong độ và AH trong lịch sử OVER';vx.onclick=()=>VectorPanel.start(r);d.append(vx);}return d;}
 const simRole=ah=>ah<0?-1:ah>0?1:0;
 const simClip=x=>Math.max(0,Math.min(1,x));
 function simRateValue(r,key){const x=r[key];return x&&x.n>=3?x.a/x.n:null;}
@@ -103,8 +931,8 @@ function similarity(t,r,opts){const a=simNum(t.ah),b=simNum(r.ah);if(a===null||b
 function simRateText(r,k){const v=r[k];return v?`${v.a}/${v.n}${v.n<3?'*':''}`:'—';}
 function simValues(r){return [fmt(r.ah),fmt(r.a6)+' / '+fmt(r.a12),fmt(r.h6)+' / '+fmt(r.h12),simRateText(r,'total6r6')+' · '+simRateText(r,'total6r12'),simRateText(r,'own4r6')+' · '+simRateText(r,'own4r12')];}
 async function pinPair(t,r){const add=[t,r].filter(x=>!pins.has(x.key));if(pins.size+add.length>3){$('sim-status').textContent='Đã đủ 3 case ghim. Bỏ ghim một case trước để ghim cặp.';return;}const g=generation;for(const x of add){if(!password||generation!==g)return;if(!pins.has(x.key))await pin(x);}if(password&&generation===g&&pins.has(t.key)&&pins.has(r.key)){$('sim-panel').hidden=true;$('cmp-pins').scrollIntoView({block:'start'});}}
-function resetSimilarity(){simEpoch++;simTarget=null;simCache.clear();$('sim-panel').hidden=true;$('sim-results').replaceChildren();$('sim-status').textContent='';$('cmp-profile-body').replaceChildren();if($('cmp-profile').open)$('cmp-profile').close();}
-async function startSimilarity(r){simTarget=r;$('sim-panel').hidden=false;$('sim-target').textContent=`Case gốc: ${iso(r.day)} · ${r.team} vs ${r.opponent} · ${r.league} · ${r.side.toUpperCase()}`;$('sim-panel').scrollIntoView({block:'start'});await refreshSimilarity();}
+function resetSimilarity(){VectorPanel.close(true);closeH12();simEpoch++;simTarget=null;simCache.clear();$('sim-panel').hidden=true;$('sim-results').replaceChildren();$('sim-status').textContent='';$('cmp-profile-body').replaceChildren();if($('cmp-profile').open)$('cmp-profile').close();}
+async function startSimilarity(r){VectorPanel.close();closeH12();simTarget=r;$('sim-panel').hidden=false;$('sim-target').textContent=`Case gốc: ${iso(r.day)} · ${r.team} vs ${r.opponent} · ${r.league} · ${r.side.toUpperCase()}`;$('sim-panel').scrollIntoView({block:'start'});await refreshSimilarity();}
 async function refreshSimilarity(){const t=simTarget,p=password;if(!t||!p)return;const ep=++simEpoch;const opts={ah:Number($('sim-ah').value),league:$('sim-league').checked,sameDay:$('sim-same-day').checked,watch:$('sim-watch').checked};const days=archiveDays.filter(d=>d<t.day||(opts.sameDay&&d===t.day));$('sim-results').replaceChildren();const errors=[];let done=0;for(const d of days){if(ep!==simEpoch||!password)return;$('sim-status').textContent=`Đang kiểm tra ${done+1}/${days.length} ngày · ${iso(d)}`;if(!simCache.has(d)){try{const obj=await decrypt(d,p);if(ep!==simEpoch||!password)return;const parsed=parseReport(obj['']);simCache.set(d,{rows:rowsFor(d,parsed),coverage:parsed.coverage});}catch(e){if(ep!==simEpoch)return;errors.push(iso(d)+': lỗi tải/giải mã');}}done++;}if(ep!==simEpoch||!password)return;
  const pool=days.flatMap(d=>simCache.get(d)?.rows||[]),partial=days.filter(d=>simCache.has(d)&&simCache.get(d).coverage!=='All Matches');const unique=new Map();for(const r of pool){const k=r.id+':'+r.side;if(!unique.has(k)||unique.get(k).day>r.day)unique.set(k,r);}const ranked=[...unique.values()].map(r=>similarity(t,r,opts)).filter(Boolean).sort((a,b)=>b.score-a.score||b.coverage-a.coverage||a.delta-b.delta||b.r.day.localeCompare(a.r.day)||a.r.key.localeCompare(b.r.key));
  $('sim-status').textContent=`${ranked.length} case đủ điều kiện / ${unique.size} sides · ${days.length-errors.length}/${days.length} ngày đọc được. Hiện tối đa 12. ${partial.length?'Coverage không đầy đủ: '+partial.map(iso).join(', ')+'. ':''}${errors.join('; ')}`;
@@ -112,7 +940,7 @@ async function refreshSimilarity(){const t=simTarget,p=password;if(!t||!p)return
  for(const x of ranked.slice(0,12)){const r=x.r,tr=node('tr');tr.append(node('td',iso(r.day)+' · '+x.score.toFixed(1)+'/100'),matchCell(r),node('td',r.league+' · '+r.side));for(const v of simValues(r))tr.append(node('td',v));const missing=x.fields.filter(f=>f.missing).map(f=>f.label);const text=`${x.sameLeague?'Cùng giải':'Khác / chưa rõ giải'} · ΔAH ${x.delta.toFixed(2)} · Coverage ${x.coverage.toFixed(0)}%${missing.length?' · Thiếu '+missing.join(', '):''}`;tr.append(node('td',text));const a=node('td');const actions=caseActions(r,false);const pair=node('button','Ghim cặp');pair.title='Ghim case gốc và comparator này';pair.onclick=()=>pinPair(t,r);actions.append(pair);a.append(actions);tr.append(a);tb.append(tr);}table.append(tb);$('sim-results').append(table);if(!ranked.length)$('sim-results').append(node('p','Không có case đủ tương đồng. Thử nới AH, bỏ giới hạn giải/watchlist hoặc cho phép cùng ngày. Không tự đổi venue hoặc dấu AH.'));}
 $('sim-close').onclick=()=>{simEpoch++;simTarget=null;$('sim-panel').hidden=true;$('sim-results').replaceChildren();};$('sim-refresh').onclick=refreshSimilarity;for(const id of ['sim-ah','sim-league','sim-same-day','sim-watch'])$(id).addEventListener('change',refreshSimilarity);$('cmp-profile-close').onclick=()=>$('cmp-profile').close();$('cmp-profile').addEventListener('close',()=>$('cmp-profile-body').replaceChildren());
 
-$('cmp-load').onclick=async()=>{const p=password;if(!p)return;const ep=++scanEpoch;archive=[];updateLeagues();page=0;const ds=archiveDays.filter(d=>(!$('cmp-from').value||iso(d)>=$('cmp-from').value)&&(!$('cmp-to').value||iso(d)<=$('cmp-to').value));$('cmp-load').disabled=true;let done=0,missing=[];drawCompare();for(const d of ds){if(ep!==scanEpoch||!password)return;$('cmp-progress').textContent=`Đang giải mã ${done+1}/${ds.length} · ${iso(d)}`;try{const obj=await decrypt(d,p);if(ep!==scanEpoch||!password)return;const parsed=parseReport(obj['']);const rows=rowsFor(d,parsed);simCache.set(d,{rows,coverage:parsed.coverage});archive.push(...rows);updateLeagues();if(parsed.coverage!=='All Matches')missing.push(iso(d)+': '+parsed.coverage);}catch(e){if(ep!==scanEpoch)return;missing.push(iso(d)+': lỗi tải/giải mã')}done++;}if(ep!==scanEpoch)return;$('cmp-load').disabled=false;$('cmp-progress').textContent=`Đã duyệt ${done} ngày OVER. ${missing.length?'Coverage / lỗi: '+missing.join('; '):'All Matches đầy đủ theo từng report.'}`;drawCompare();};
+$('cmp-load').onclick=async()=>{VectorPanel.close();closeH12();const p=password;if(!p)return;const ep=++scanEpoch;archive=[];updateLeagues();page=0;const ds=archiveDays.filter(d=>(!$('cmp-from').value||iso(d)>=$('cmp-from').value)&&(!$('cmp-to').value||iso(d)<=$('cmp-to').value));$('cmp-load').disabled=true;let done=0,missing=[];drawCompare();for(const d of ds){if(ep!==scanEpoch||!password)return;$('cmp-progress').textContent=`Đang giải mã ${done+1}/${ds.length} · ${iso(d)}`;try{const obj=await decrypt(d,p);if(ep!==scanEpoch||!password)return;const parsed=parseReport(obj['']);const rows=rowsFor(d,parsed);simCache.set(d,{rows,coverage:parsed.coverage});archive.push(...rows);updateLeagues();if(parsed.coverage!=='All Matches')missing.push(iso(d)+': '+parsed.coverage);}catch(e){if(ep!==scanEpoch)return;missing.push(iso(d)+': lỗi tải/giải mã')}done++;}if(ep!==scanEpoch)return;$('cmp-load').disabled=false;$('cmp-progress').textContent=`Đã duyệt ${done} ngày OVER. ${missing.length?'Coverage / lỗi: '+missing.join('; '):'All Matches đầy đủ theo từng report.'}`;drawCompare();};
 for(const id of ['cmp-q','cmp-team','cmp-pattern','cmp-league','cmp-ahmin','cmp-ahmax','cmp-venue','cmp-member','cmp-gap'])$(id).addEventListener('input',()=>{page=0;drawCompare()});$('cmp-reset').onclick=()=>{for(const id of ['cmp-q','cmp-team','cmp-pattern','cmp-league','cmp-ahmin','cmp-ahmax','cmp-venue','cmp-member','cmp-gap'])$(id).value='';page=0;drawCompare()};$('cmp-prev').onclick=()=>{page--;drawCompare()};$('cmp-next').onclick=()=>{page++;drawCompare()};$('cmp-all-days').onclick=()=>{$('cmp-from').value=$('cmp-to').value='';$('cmp-load').click()};
 if(archiveDays.length){$('cmp-to').value=iso(archiveDays[0]);$('cmp-from').value=iso(archiveDays[Math.min(6,archiveDays.length-1)]);}
 // Review export: browser-local journal + immutable pre-match report; no upload, no credentials.
